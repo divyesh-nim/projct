@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heat Flow Through a Cylindrical Pipe — Virtual Labs LAUC</title>
+  <title>Heat Flow Through a Cylindrical Pipe — Virtual Labs PCCOE</title>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -23,9 +23,7 @@
       --heat3:  #efefd0;
       --mono:   'JetBrains Mono', monospace;
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: 'Source Sans 3', sans-serif;
       background: var(--light);
@@ -34,7 +32,6 @@
       display: flex;
       flex-direction: column;
     }
-
     /* ── HEADER ── */
     header {
       background: var(--navy);
@@ -43,7 +40,6 @@
       top: 0;
       z-index: 100;
     }
-
     .header-top {
       display: flex;
       align-items: center;
@@ -51,23 +47,23 @@
       padding: 12px 32px;
       border-bottom: 3px solid var(--accent);
     }
-
     .logo-circle {
       width: 52px; height: 52px;
       border-radius: 50%;
       background: var(--white);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Merriweather', serif;
-      font-size: 9px; font-weight: 700;
-      color: var(--navy); text-align: center;
-      line-height: 1.3; padding: 6px;
       flex-shrink: 0;
       border: 2px solid var(--accent);
+      overflow: hidden;
+      padding: 0;
     }
-
+    .logo-circle img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
     .header-text h1 { font-family: 'Merriweather', serif; font-size: 0.95rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
     .header-text p  { font-size: 0.78rem; color: #b0bec5; margin-top: 2px; }
-
     nav {
       background: var(--blue);
       padding: 0 32px;
@@ -75,7 +71,6 @@
       gap: 0;
       overflow-x: auto;
     }
-
     nav a {
       color: #ccd8ea;
       text-decoration: none;
@@ -86,17 +81,13 @@
       white-space: nowrap;
       transition: all 0.2s;
     }
-
     nav a:hover, nav a.active {
       color: var(--white);
       border-bottom-color: var(--accent);
       background: rgba(255,255,255,0.06);
     }
-
     /* ── LAYOUT ── */
     .page-wrap { display: flex; flex: 1; }
-
-    /* Sidebar */
     .sidebar {
       width: 240px;
       flex-shrink: 0;
@@ -108,7 +99,6 @@
       height: calc(100vh - 103px);
       overflow-y: auto;
     }
-
     .sidebar-label {
       font-size: 0.7rem;
       font-weight: 700;
@@ -117,7 +107,6 @@
       color: var(--muted);
       padding: 0 20px 10px;
     }
-
     .sidebar a {
       display: flex;
       align-items: center;
@@ -130,30 +119,23 @@
       transition: all 0.18s;
       border-left: 3px solid transparent;
     }
-
     .sidebar a:hover, .sidebar a.active {
       background: #edf3ff;
       color: var(--blue);
       border-left-color: var(--accent);
     }
-
     .sidebar a .si { font-size: 1.1rem; width: 22px; }
-
-    /* Main content */
     main {
       flex: 1;
       padding: 0 0 60px;
       min-width: 0;
     }
-
-    /* Experiment title bar */
     .exp-title-bar {
       background: linear-gradient(135deg, var(--navy) 0%, #1e3d6e 100%);
       color: var(--white);
       padding: 28px 40px;
       border-bottom: 4px solid var(--accent);
     }
-
     .exp-title-bar .badge {
       display: inline-block;
       background: rgba(232,160,32,0.18);
@@ -167,23 +149,17 @@
       text-transform: uppercase;
       margin-bottom: 10px;
     }
-
     .exp-title-bar h2 {
       font-family: 'Merriweather', serif;
       font-size: 1.55rem;
       margin-bottom: 6px;
     }
-
     .exp-title-bar p { font-size: 0.9rem; color: #90aac8; }
-
-    /* Sections */
     .section {
       padding: 40px 40px 0;
       scroll-margin-top: 110px;
     }
-
     .section:last-child { padding-bottom: 40px; }
-
     .section-header {
       display: flex;
       align-items: center;
@@ -192,7 +168,6 @@
       padding-bottom: 14px;
       border-bottom: 2px solid var(--border);
     }
-
     .section-icon {
       width: 44px; height: 44px;
       border-radius: 8px;
@@ -201,20 +176,16 @@
       font-size: 1.4rem;
       flex-shrink: 0;
     }
-
     .section-header h3 {
       font-family: 'Merriweather', serif;
       font-size: 1.25rem;
       color: var(--navy);
     }
-
     .section-header p {
       font-size: 0.83rem;
       color: var(--muted);
       margin-top: 2px;
     }
-
-    /* Cards */
     .card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -222,22 +193,18 @@
       padding: 24px 28px;
       margin-bottom: 20px;
     }
-
-    /* Theory */
     .theory-block h4 {
       font-family: 'Merriweather', serif;
       font-size: 1rem;
       color: var(--navy);
       margin-bottom: 8px;
     }
-
     .theory-block p {
       color: var(--muted);
       line-height: 1.75;
       font-size: 0.93rem;
       margin-bottom: 16px;
     }
-
     .formula-box {
       background: #f8faff;
       border: 1px solid #c9d7f0;
@@ -250,7 +217,6 @@
       margin: 14px 0 20px;
       line-height: 1.7;
     }
-
     .formula-box .label {
       font-family: 'Source Sans 3', sans-serif;
       font-size: 0.75rem;
@@ -260,13 +226,11 @@
       text-transform: uppercase;
       margin-bottom: 8px;
     }
-
     .var-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 16px; }
     .var-table th { background: var(--navy); color: var(--white); padding: 8px 14px; text-align: left; font-size: 0.82rem; }
     .var-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); }
     .var-table tr:nth-child(even) td { background: #f8faff; }
     .var-table code { font-family: var(--mono); font-size: 0.85em; background: #edf2fb; padding: 1px 5px; border-radius: 3px; }
-
     /* ── SIMULATION ── */
     .sim-stepper {
       display: flex;
@@ -276,7 +240,6 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
-
     .step-btn {
       flex: 1;
       padding: 12px 8px;
@@ -291,22 +254,18 @@
       transition: all 0.2s;
       text-align: center;
     }
-
     .step-btn:last-child { border-right: none; }
     .step-btn.active { background: var(--blue); color: var(--white); }
     .step-btn.done   { background: #e8f5e9; color: var(--green); }
     .step-num { display: block; font-size: 1.1rem; margin-bottom: 3px; }
-
     .sim-panel { display: none; }
     .sim-panel.active { display: block; }
-
     .sim-inputs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
       margin-bottom: 22px;
     }
-
     .input-group label {
       display: block;
       font-size: 0.82rem;
@@ -314,9 +273,7 @@
       color: var(--navy);
       margin-bottom: 5px;
     }
-
     .input-group label span { color: var(--muted); font-weight: 400; }
-
     .input-group input {
       width: 100%;
       padding: 9px 14px;
@@ -328,9 +285,7 @@
       background: #fafbff;
       transition: border-color 0.2s;
     }
-
     .input-group input:focus { outline: none; border-color: var(--accent); background: var(--white); }
-
     .btn-calc {
       display: inline-block;
       background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
@@ -345,9 +300,7 @@
       transition: transform 0.15s, box-shadow 0.15s;
       margin-bottom: 20px;
     }
-
     .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(10,22,40,0.2); }
-
     .result-box {
       background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
       border: 1.5px solid var(--accent);
@@ -356,9 +309,7 @@
       margin-bottom: 18px;
       display: none;
     }
-
     .result-box.show { display: block; }
-
     .result-box h5 {
       font-family: 'Merriweather', serif;
       font-size: 0.88rem;
@@ -366,7 +317,6 @@
       margin-bottom: 10px;
       letter-spacing: 0.02em;
     }
-
     .result-row {
       display: flex;
       justify-content: space-between;
@@ -375,12 +325,30 @@
       border-bottom: 1px solid rgba(232,160,32,0.2);
       font-size: 0.9rem;
     }
-
     .result-row:last-child { border-bottom: none; }
     .result-label { color: var(--muted); font-size: 0.85rem; }
     .result-value { font-family: var(--mono); font-weight: 700; color: var(--navy); font-size: 1rem; }
-
-    /* Attempt quiz inside simulation */
+    /* ── USER-FIRST SIMULATION INPUT BOX ── */
+    .user-attempt-first {
+      background: #f0f4ff;
+      border: 1.5px solid #b0c4e8;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .user-attempt-first h5 {
+      font-family: 'Merriweather', serif;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .user-attempt-first .hint-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
     .attempt-block {
       background: var(--white);
       border: 1.5px solid var(--border);
@@ -388,16 +356,13 @@
       padding: 20px 24px;
       margin-top: 18px;
     }
-
     .attempt-block h5 { font-family: 'Merriweather', serif; font-size: 0.92rem; color: var(--navy); margin-bottom: 12px; }
-
     .attempt-row {
       display: flex;
       gap: 10px;
       align-items: center;
       margin-bottom: 10px;
     }
-
     .attempt-row input {
       flex: 1;
       padding: 9px 14px;
@@ -406,9 +371,7 @@
       font-family: var(--mono);
       font-size: 0.92rem;
     }
-
     .attempt-row input:focus { outline: none; border-color: var(--blue); }
-
     .btn-check {
       padding: 9px 20px;
       background: var(--accent);
@@ -420,9 +383,7 @@
       font-family: 'Source Sans 3', sans-serif;
       transition: background 0.2s;
     }
-
     .btn-check:hover { background: var(--accent2); }
-
     .feedback-msg {
       padding: 9px 14px;
       border-radius: 6px;
@@ -431,11 +392,44 @@
       margin-bottom: 8px;
       display: none;
     }
-
     .feedback-msg.correct { background: #e8f5e9; color: var(--green); display: block; border: 1px solid #a5d6a7; }
     .feedback-msg.wrong   { background: #ffebee; color: var(--red);   display: block; border: 1px solid #ef9a9a; }
     .feedback-msg.hint    { background: #fff8e1; color: #b8860b;      display: block; border: 1px solid var(--accent); }
-
+    .reveal-answer-btn {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 22px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .reveal-answer-btn:hover { background: var(--blue); }
+    .final-answer-box {
+      display: none;
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      border: 1.5px solid var(--green);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 12px;
+    }
+    .final-answer-box h6 {
+      font-family: 'Merriweather', serif;
+      font-size: 0.85rem;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .final-answer-box .ans-val {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
     /* Visualisation canvas */
     .viz-wrap {
       background: var(--white);
@@ -445,10 +439,8 @@
       margin-bottom: 20px;
       text-align: center;
     }
-
     .viz-wrap canvas { display: block; margin: 0 auto; max-width: 100%; }
     .viz-wrap .viz-caption { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
-
     /* ── QUIZ ── */
     .quiz-q {
       background: var(--white);
@@ -457,7 +449,6 @@
       padding: 22px 24px;
       margin-bottom: 16px;
     }
-
     .quiz-q-num {
       font-size: 0.72rem;
       font-weight: 700;
@@ -466,7 +457,6 @@
       color: var(--muted);
       margin-bottom: 8px;
     }
-
     .quiz-q-text {
       font-size: 0.96rem;
       font-weight: 600;
@@ -474,9 +464,7 @@
       margin-bottom: 14px;
       line-height: 1.55;
     }
-
     .quiz-options { display: flex; flex-direction: column; gap: 8px; }
-
     .quiz-opt {
       display: flex;
       align-items: center;
@@ -488,12 +476,10 @@
       transition: all 0.18s;
       font-size: 0.9rem;
     }
-
     .quiz-opt:hover { border-color: var(--blue); background: #edf3ff; }
     .quiz-opt input[type=radio] { accent-color: var(--blue); width: 15px; height: 15px; }
     .quiz-opt.correct-ans { border-color: var(--green); background: #e8f5e9; color: var(--green); }
     .quiz-opt.wrong-ans   { border-color: var(--red);   background: #ffebee; color: var(--red); }
-
     .quiz-feedback {
       padding: 8px 14px;
       border-radius: 6px;
@@ -502,11 +488,9 @@
       margin-top: 10px;
       display: none;
     }
-
     .quiz-feedback.show { display: block; }
     .quiz-feedback.right { background: #e8f5e9; color: var(--green); border: 1px solid #a5d6a7; }
     .quiz-feedback.bad   { background: #ffebee; color: var(--red);   border: 1px solid #ef9a9a; }
-
     .btn-quiz-submit {
       background: var(--blue);
       color: var(--white);
@@ -520,23 +504,7 @@
       transition: background 0.2s;
       margin-top: 6px;
     }
-
     .btn-quiz-submit:hover { background: var(--navy); }
-
-    .quiz-score {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-      color: var(--white);
-      border-radius: 8px;
-      padding: 24px 28px;
-      text-align: center;
-      display: none;
-      margin-top: 20px;
-    }
-
-    .quiz-score.show { display: block; }
-    .quiz-score .score-num { font-family: 'Merriweather', serif; font-size: 2.8rem; color: var(--accent); }
-    .quiz-score p { color: #b0c4de; margin-top: 8px; font-size: 0.92rem; }
-
     /* References */
     .ref-item {
       display: flex;
@@ -545,19 +513,16 @@
       padding: 16px 0;
       border-bottom: 1px solid var(--border);
     }
-
     .ref-item:last-child { border-bottom: none; }
     .ref-num { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
     .ref-text h5 { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
     .ref-text p  { font-size: 0.85rem; color: var(--muted); }
-
     /* Contributors */
     .contrib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
     .contrib-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; text-align: center; }
     .contrib-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 12px; }
     .contrib-card h5 { font-family: 'Merriweather', serif; font-size: 0.9rem; color: var(--navy); margin-bottom: 4px; }
     .contrib-card p  { font-size: 0.78rem; color: var(--muted); }
-
     /* Feedback form */
     .feedback-form { display: flex; flex-direction: column; gap: 14px; }
     .feedback-form label { font-size: 0.85rem; font-weight: 700; color: var(--navy); display: block; margin-bottom: 5px; }
@@ -574,18 +539,14 @@
       background: #fafbff;
       transition: border-color 0.2s;
     }
-
     .feedback-form input:focus,
     .feedback-form select:focus,
     .feedback-form textarea:focus { outline: none; border-color: var(--accent); }
-
     .feedback-form textarea { resize: vertical; min-height: 100px; }
-
     .stars { display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer; }
     .stars span { transition: transform 0.15s; color: #d0d0d0; }
     .stars span.lit { color: var(--accent); }
     .stars span:hover { transform: scale(1.2); }
-
     .btn-submit {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
       color: var(--white);
@@ -599,17 +560,13 @@
       align-self: flex-start;
       transition: transform 0.15s, box-shadow 0.15s;
     }
-
     .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,160,32,0.35); }
-
     .submit-success {
       background: #e8f5e9; color: var(--green); border: 1px solid #a5d6a7;
       padding: 14px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
       display: none;
     }
-
     .submit-success.show { display: block; }
-
     /* ── FOOTER ── */
     footer {
       background: var(--navy);
@@ -619,22 +576,14 @@
       font-size: 0.82rem;
       border-top: 3px solid var(--accent);
     }
-
     footer strong { color: var(--accent); }
-
-    /* ── section divider ── */
     .sec-divider { height: 1px; background: var(--border); margin: 36px 40px 0; }
-
-    /* Pipe viz colors */
     .pipe-legend {
       display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
       font-size: 0.8rem; color: var(--muted); margin-top: 12px;
     }
-
     .pipe-legend span { display: flex; align-items: center; gap: 6px; }
     .legend-swatch { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
-
-    /* Responsive */
     @media (max-width: 820px) {
       .sidebar { display: none; }
       .sim-inputs { grid-template-columns: 1fr; }
@@ -648,10 +597,14 @@
 <!-- HEADER -->
 <header>
   <div class="header-top">
-    <div class="logo-circle">PCCOE<br/>Virtual<br/>Labs</div>
-    <div class="header-text">
-      <h1>Applied Sciences &amp; Humanities</h1>
-      <p>Pimpri Chinchwad College of Engineering — Virtual Laboratory Portal</p>
+    <div class="logo-wrap" style="display:flex;align-items:center;gap:18px;">
+      <div class="logo-circle">
+        <img src="PCCOE_LOGO.jpg" alt="PCCOE Logo" />
+      </div>
+      <div class="header-text">
+        <h1>Applied Sciences &amp; Humanities</h1>
+        <p>Pimpri Chinchwad College of Engineering — Virtual Laboratory Portal</p>
+      </div>
     </div>
   </div>
   <nav>
@@ -668,7 +621,6 @@
 </header>
 
 <div class="page-wrap">
-
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-label">Experiment Modules</div>
@@ -683,7 +635,6 @@
   </aside>
 
   <main>
-
     <!-- TITLE BAR -->
     <div class="exp-title-bar">
       <div class="badge">Engineering Mathematics — Heat Transfer</div>
@@ -700,13 +651,10 @@
           <p>Objective of the Experiment</p>
         </div>
       </div>
-
       <div class="card">
         <div class="theory-block">
           <h4>Primary Objective</h4>
-          <p>
-            To study the steady-state radial heat flow through a cylindrical pipe (or coaxial cylinders) using Fourier's law in cylindrical coordinates. Students will:
-          </p>
+          <p>To study the steady-state radial heat flow through a cylindrical pipe (or coaxial cylinders) using Fourier's law in cylindrical coordinates. Students will:</p>
           <ul style="color:var(--muted);font-size:0.92rem;line-height:1.9;padding-left:22px;">
             <li>Derive and apply the formula for radial heat flux <em>q</em> through a cylindrical wall.</li>
             <li>Calculate the total heat loss by applying an appropriate multiplying factor.</li>
@@ -714,7 +662,6 @@
             <li>Visualise the temperature gradient across the pipe cross-section.</li>
             <li>Verify the logarithmic nature of the temperature profile in cylindrical geometry.</li>
           </ul>
-
           <div class="formula-box" style="margin-top:18px;">
             <div class="label">Experiment at a Glance</div>
             Given : T₀ (inner temp), T₁ (outer temp), R₀ (inner radius), R₁ (outer radius), k (thermal conductivity)<br/>
@@ -735,23 +682,16 @@
           <p>Background Concepts and Derivations</p>
         </div>
       </div>
-
       <div class="card theory-block">
         <h4>1. Fourier's Law of Heat Conduction</h4>
-        <p>
-          Fourier's law states that the rate of heat transfer through a material is proportional to the negative gradient of temperature and to the area perpendicular to that gradient through which heat flows.
-        </p>
+        <p>Fourier's law states that the rate of heat transfer through a material is proportional to the negative gradient of temperature and to the area perpendicular to that gradient through which heat flows.</p>
         <div class="formula-box">
           <div class="label">Cartesian form</div>
           q = −k · A · (dT/dx)
         </div>
         <p>where <em>k</em> is thermal conductivity (W/m·K), <em>A</em> is cross-sectional area, and <em>dT/dx</em> is the temperature gradient.</p>
-
         <h4 style="margin-top:20px;">2. Heat Conduction in Cylindrical Geometry</h4>
-        <p>
-          For a hollow cylinder with inner radius R₀ and outer radius R₁, the area through which heat flows at radius r is <em>A = 2πrL</em>.
-          Applying Fourier's law for steady-state radial conduction over unit length (L = 1 m):
-        </p>
+        <p>For a hollow cylinder with inner radius R₀ and outer radius R₁, the area through which heat flows at radius r is <em>A = 2πrL</em>. Applying Fourier's law for steady-state radial conduction over unit length (L = 1 m):</p>
         <div class="formula-box">
           <div class="label">Derivation — Separation of variables</div>
           q · dr/r  =  −k · dT &nbsp;&nbsp;&nbsp;&nbsp; (separating variables)<br/>
@@ -759,25 +699,18 @@
           q · ln(R₁/R₀)  =  2πk(T₀ − T₁)<br/><br/>
           ∴ &nbsp;<strong>q = (2πk(T₀ − T₁)) / ln(R₁/R₀)</strong>  &nbsp; [W/m]
         </div>
-
         <h4 style="margin-top:16px;">3. Total Heat Loss</h4>
-        <p>
-          When the pipe has a certain length (expressed through a multiplying factor MF representing πr²L or total surface area), the total heat loss is:
-        </p>
+        <p>When the pipe has a certain length (expressed through a multiplying factor MF), the total heat loss is:</p>
         <div class="formula-box">
           <div class="label">Total heat loss</div>
           <strong>q₁ = MF × q</strong>  &nbsp; [W]
         </div>
-
         <h4 style="margin-top:16px;">4. Temperature at Any Radius R</h4>
-        <p>
-          The temperature varies logarithmically from the inner surface to the outer surface. At any intermediate radius R (R₀ ≤ R ≤ R₁):
-        </p>
+        <p>The temperature varies logarithmically from the inner surface to the outer surface. At any intermediate radius R (R₀ ≤ R ≤ R₁):</p>
         <div class="formula-box">
           <div class="label">Radial temperature distribution</div>
           <strong>T(R) = T₀ − [ q · ln(R/R₀) ] / (2πk)</strong>  &nbsp; [°C]
         </div>
-
         <table class="var-table" style="margin-top:18px;">
           <tr><th>Symbol</th><th>Quantity</th><th>Unit</th></tr>
           <tr><td><code>T₀</code></td><td>Temperature at inner surface</td><td>°C</td></tr>
@@ -804,8 +737,6 @@
           <p>Assess your prerequisite knowledge before the simulation</p>
         </div>
       </div>
-
-      <!-- Q1 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 1 of 5</div>
         <div class="quiz-q-text">Fourier's law of heat conduction states that heat flux is proportional to:</div>
@@ -818,8 +749,6 @@
         <div class="quiz-feedback" id="pre-fb1"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('pre1','b','pre-fb1','pre-q1')">Check Answer</button>
       </div>
-
-      <!-- Q2 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 2 of 5</div>
         <div class="quiz-q-text">In cylindrical coordinates, the area perpendicular to radial heat flow at radius r and unit length is:</div>
@@ -832,8 +761,6 @@
         <div class="quiz-feedback" id="pre-fb2"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('pre2','b','pre-fb2','pre-q2')">Check Answer</button>
       </div>
-
-      <!-- Q3 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 3 of 5</div>
         <div class="quiz-q-text">Which mathematical function describes the temperature profile in radial cylindrical conduction?</div>
@@ -846,8 +773,6 @@
         <div class="quiz-feedback" id="pre-fb3"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('pre3','c','pre-fb3','pre-q3')">Check Answer</button>
       </div>
-
-      <!-- Q4 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 4 of 5</div>
         <div class="quiz-q-text">If thermal conductivity <em>k</em> doubles (while all else stays the same), the heat flux <em>q</em>:</div>
@@ -860,8 +785,6 @@
         <div class="quiz-feedback" id="pre-fb4"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('pre4','c','pre-fb4','pre-q4')">Check Answer</button>
       </div>
-
-      <!-- Q5 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 5 of 5</div>
         <div class="quiz-q-text">The SI unit of thermal conductivity is:</div>
@@ -884,11 +807,10 @@
         <div class="section-icon">⚙️</div>
         <div>
           <h3>Simulation</h3>
-          <p>Interactive step-by-step heat flow calculator with guided practice</p>
+          <p>Try solving each step yourself first — then verify with the computed answer</p>
         </div>
       </div>
 
-      <!-- Step tabs -->
       <div class="sim-stepper">
         <button class="step-btn active" id="tab1" onclick="showStep(1)">
           <span class="step-num">①</span>Inputs &amp; Heat Flux
@@ -904,10 +826,12 @@
         </button>
       </div>
 
-      <!-- STEP 1 -->
+      <!-- ══ STEP 1 ══ -->
       <div class="sim-panel active" id="panel1">
         <div class="card">
           <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Step 1 — Enter Parameters &amp; Compute Heat Flux</h4>
+
+          <!-- Parameters input -->
           <div class="sim-inputs">
             <div class="input-group">
               <label>T₀ — Inner Temperature <span>(°C)</span></label>
@@ -930,10 +854,28 @@
               <input type="number" id="k" placeholder="e.g. 45" step="0.1" value="45"/>
             </div>
           </div>
-          <button class="btn-calc" onclick="computeQ()">▶ Compute Heat Flux q</button>
 
+          <!-- USER TRIES FIRST -->
+          <div class="user-attempt-first">
+            <h5>🧠 Your Turn — Compute Heat Flux q First!</h5>
+            <p class="hint-text">Use the formula: q = (2πk · ΔT) / ln(R₁/R₀) &nbsp;·&nbsp; Enter your answer below, then click "Check My Answer".</p>
+            <div class="feedback-msg" id="att1-fb"></div>
+            <div class="attempt-row">
+              <input type="number" id="att1-input" placeholder="Enter your q value (W/m)" step="0.0001"/>
+              <button class="btn-check" onclick="checkAttempt1()">Check My Answer</button>
+            </div>
+            <button class="reveal-answer-btn" id="reveal-btn1" onclick="revealAnswer(1)">💡 Show Correct Answer &amp; Explanation</button>
+            <div class="final-answer-box" id="final-ans1">
+              <h6>✅ Correct Answer</h6>
+              <div class="ans-val" id="final-q-val">—</div>
+              <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">Formula: q = (2πk·ΔT) / ln(R₁/R₀)</p>
+            </div>
+          </div>
+
+          <!-- Compute button to verify -->
+          <button class="btn-calc" onclick="computeQ()" style="margin-top:6px;">▶ Compute &amp; Verify q</button>
           <div class="result-box" id="res1">
-            <h5>📊 Computed Result</h5>
+            <h5>📊 Verified Result</h5>
             <div class="result-row">
               <span class="result-label">Formula used</span>
               <span class="result-value" style="font-size:0.82rem;">q = (2πk·ΔT) / ln(R₁/R₀)</span>
@@ -943,21 +885,11 @@
               <span class="result-value" id="res-q">—</span>
             </div>
           </div>
-
-          <!-- Practice attempt -->
-          <div class="attempt-block" id="att1" style="display:none;">
-            <h5>🧠 Practice: Now compute q yourself using the formula, then enter your answer below.</h5>
-            <div class="feedback-msg" id="att1-fb"></div>
-            <div class="attempt-row">
-              <input type="number" id="att1-input" placeholder="Enter your q value (W/m)" step="0.0001"/>
-              <button class="btn-check" onclick="checkAttempt(1)">Check</button>
-            </div>
-            <button class="btn-calc" onclick="showStep(2)" style="margin-top:10px;background:var(--green);">Continue to Step 2 →</button>
-          </div>
+          <button class="btn-calc" onclick="showStep(2)" style="background:var(--green);display:none;" id="next-btn1">Continue to Step 2 →</button>
         </div>
       </div>
 
-      <!-- STEP 2 -->
+      <!-- ══ STEP 2 ══ -->
       <div class="sim-panel" id="panel2">
         <div class="card">
           <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Step 2 — Compute Total Heat Loss q₁</h4>
@@ -967,10 +899,27 @@
               <input type="number" id="MF" placeholder="e.g. 3.14" step="0.01" value="3.14"/>
             </div>
           </div>
-          <button class="btn-calc" onclick="computeQ1()">▶ Compute Total Heat Loss q₁</button>
 
+          <!-- USER TRIES FIRST -->
+          <div class="user-attempt-first">
+            <h5>🧠 Your Turn — Compute q₁ First!</h5>
+            <p class="hint-text">Use the formula: q₁ = MF × q &nbsp;·&nbsp; (Use the q value from Step 1)</p>
+            <div class="feedback-msg" id="att2-fb"></div>
+            <div class="attempt-row">
+              <input type="number" id="att2-input" placeholder="Enter your q₁ value (W)" step="0.0001"/>
+              <button class="btn-check" onclick="checkAttempt2()">Check My Answer</button>
+            </div>
+            <button class="reveal-answer-btn" id="reveal-btn2" onclick="revealAnswer(2)">💡 Show Correct Answer &amp; Explanation</button>
+            <div class="final-answer-box" id="final-ans2">
+              <h6>✅ Correct Answer</h6>
+              <div class="ans-val" id="final-q1-val">—</div>
+              <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">Formula: q₁ = MF × q</p>
+            </div>
+          </div>
+
+          <button class="btn-calc" onclick="computeQ1()" style="margin-top:6px;">▶ Compute &amp; Verify q₁</button>
           <div class="result-box" id="res2">
-            <h5>📊 Computed Result</h5>
+            <h5>📊 Verified Result</h5>
             <div class="result-row">
               <span class="result-label">Formula used</span>
               <span class="result-value" style="font-size:0.82rem;">q₁ = MF × q</span>
@@ -980,20 +929,11 @@
               <span class="result-value" id="res-q1">—</span>
             </div>
           </div>
-
-          <div class="attempt-block" id="att2" style="display:none;">
-            <h5>🧠 Practice: Compute q₁ = MF × q yourself and enter below.</h5>
-            <div class="feedback-msg" id="att2-fb"></div>
-            <div class="attempt-row">
-              <input type="number" id="att2-input" placeholder="Enter your q₁ value (W)" step="0.0001"/>
-              <button class="btn-check" onclick="checkAttempt(2)">Check</button>
-            </div>
-            <button class="btn-calc" onclick="showStep(3)" style="margin-top:10px;background:var(--green);">Continue to Step 3 →</button>
-          </div>
+          <button class="btn-calc" onclick="showStep(3)" style="background:var(--green);display:none;" id="next-btn2">Continue to Step 3 →</button>
         </div>
       </div>
 
-      <!-- STEP 3 -->
+      <!-- ══ STEP 3 ══ -->
       <div class="sim-panel" id="panel3">
         <div class="card">
           <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Step 3 — Temperature at a Given Radius</h4>
@@ -1003,10 +943,27 @@
               <input type="number" id="R" placeholder="e.g. 0.07" step="0.001" value="0.07"/>
             </div>
           </div>
-          <button class="btn-calc" onclick="computeT()">▶ Compute T(R)</button>
 
+          <!-- USER TRIES FIRST -->
+          <div class="user-attempt-first">
+            <h5>🧠 Your Turn — Compute T(R) First!</h5>
+            <p class="hint-text">Use the formula: T(R) = T₀ − q·ln(R/R₀) / (2πk) &nbsp;·&nbsp; Enter your answer below.</p>
+            <div class="feedback-msg" id="att3-fb"></div>
+            <div class="attempt-row">
+              <input type="number" id="att3-input" placeholder="Enter your T(R) value (°C)" step="0.0001"/>
+              <button class="btn-check" onclick="checkAttempt3()">Check My Answer</button>
+            </div>
+            <button class="reveal-answer-btn" id="reveal-btn3" onclick="revealAnswer(3)">💡 Show Correct Answer &amp; Explanation</button>
+            <div class="final-answer-box" id="final-ans3">
+              <h6>✅ Correct Answer</h6>
+              <div class="ans-val" id="final-T-val">—</div>
+              <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">Formula: T(R) = T₀ − q·ln(R/R₀) / (2πk)</p>
+            </div>
+          </div>
+
+          <button class="btn-calc" onclick="computeT()" style="margin-top:6px;">▶ Compute &amp; Verify T(R)</button>
           <div class="result-box" id="res3">
-            <h5>📊 Computed Result</h5>
+            <h5>📊 Verified Result</h5>
             <div class="result-row">
               <span class="result-label">Formula used</span>
               <span class="result-value" style="font-size:0.82rem;">T(R) = T₀ − q·ln(R/R₀)/(2πk)</span>
@@ -1016,16 +973,7 @@
               <span class="result-value" id="res-T">—</span>
             </div>
           </div>
-
-          <div class="attempt-block" id="att3" style="display:none;">
-            <h5>🧠 Practice: Compute T(R) yourself using the formula and enter below.</h5>
-            <div class="feedback-msg" id="att3-fb"></div>
-            <div class="attempt-row">
-              <input type="number" id="att3-input" placeholder="Enter your T(R) value (°C)" step="0.0001"/>
-              <button class="btn-check" onclick="checkAttempt(3)">Check</button>
-            </div>
-            <button class="btn-calc" onclick="showStep(4)" style="margin-top:10px;background:var(--green);">View Visualisation →</button>
-          </div>
+          <button class="btn-calc" onclick="showStep(4)" style="background:var(--green);display:none;" id="next-btn3">View Visualisation →</button>
         </div>
 
         <!-- Summary -->
@@ -1037,11 +985,10 @@
         </div>
       </div>
 
-      <!-- STEP 4 — Visualisation -->
+      <!-- ══ STEP 4 — Visualisation ══ -->
       <div class="sim-panel" id="panel4">
         <div class="card">
           <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Pipe Cross-Section — Temperature Distribution</h4>
-
           <div class="viz-wrap">
             <canvas id="pipeCanvas" width="500" height="300"></canvas>
             <div class="pipe-legend">
@@ -1052,7 +999,6 @@
             </div>
             <div class="viz-caption">Radial temperature distribution shown via colour gradient (inner = hot → outer = cool)</div>
           </div>
-
           <div class="viz-wrap">
             <canvas id="graphCanvas" width="500" height="260"></canvas>
             <div class="viz-caption">Temperature vs Radius — logarithmic profile</div>
@@ -1072,8 +1018,6 @@
           <p>Assess your understanding after the simulation</p>
         </div>
       </div>
-
-      <!-- Q1 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 1 of 5</div>
         <div class="quiz-q-text">The heat flux formula for a cylindrical pipe (per unit length) is:</div>
@@ -1086,8 +1030,6 @@
         <div class="quiz-feedback" id="post-fb1"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('post1','b','post-fb1','post-q1')">Check Answer</button>
       </div>
-
-      <!-- Q2 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 2 of 5</div>
         <div class="quiz-q-text">If T₀ = 300°C, T₁ = 100°C, R₀ = 0.05 m, R₁ = 0.10 m, k = 50 W/m·K, what is q approximately?</div>
@@ -1100,8 +1042,6 @@
         <div class="quiz-feedback" id="post-fb2"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('post2','b','post-fb2','post-q2')">Check Answer</button>
       </div>
-
-      <!-- Q3 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 3 of 5</div>
         <div class="quiz-q-text">The temperature at any intermediate radius R in a cylindrical pipe follows a _____ profile.</div>
@@ -1114,8 +1054,6 @@
         <div class="quiz-feedback" id="post-fb3"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('post3','c','post-fb3','post-q3')">Check Answer</button>
       </div>
-
-      <!-- Q4 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 4 of 5</div>
         <div class="quiz-q-text">In steady-state heat conduction through a cylindrical pipe, heat flux q:</div>
@@ -1128,8 +1066,6 @@
         <div class="quiz-feedback" id="post-fb4"></div>
         <button class="btn-quiz-submit" onclick="checkQuiz('post4','c','post-fb4','post-q4')">Check Answer</button>
       </div>
-
-      <!-- Q5 -->
       <div class="quiz-q">
         <div class="quiz-q-num">Question 5 of 5</div>
         <div class="quiz-q-text">Adding thick insulation (increasing R₁ significantly) to a pipe — what happens to q?</div>
@@ -1155,7 +1091,6 @@
           <p>Textbooks and resources for further reading</p>
         </div>
       </div>
-
       <div class="card">
         <div class="ref-item">
           <div class="ref-num">1</div>
@@ -1206,28 +1141,29 @@
           <p>Faculty and students involved in developing this virtual lab</p>
         </div>
       </div>
-
       <div class="card">
         <div class="contrib-grid">
-          <div class="contrib-card">
-            <div class="contrib-avatar">👩‍🏫</div>
-            <h5>Dr. Priya Sharma</h5>
-            <p>Associate Professor<br/>Applied Sciences &amp; Humanities</p>
-          </div>
+          <!-- Faculty -->
           <div class="contrib-card">
             <div class="contrib-avatar">👨‍🏫</div>
-            <h5>Prof. Rahul Desai</h5>
-            <p>Assistant Professor<br/>Engineering Mathematics</p>
+            <h5>Prof. Ganesh Tarte</h5>
+            <p>Professor<br/>Applied Sciences &amp; Humanities</p>
+          </div>
+          <!-- Student Developers -->
+          <div class="contrib-card">
+            <div class="contrib-avatar">👨‍💻</div>
+            <h5>Aditya Waghmare</h5>
+            <p>Student Developer<br/>B.E. Engineering</p>
           </div>
           <div class="contrib-card">
             <div class="contrib-avatar">👨‍💻</div>
-            <h5>Joydeep Bose</h5>
-            <p>Student Developer<br/>B.E. Computer Engineering</p>
+            <h5>Akhilesh Kadam</h5>
+            <p>Student Developer<br/>B.E. Engineering</p>
           </div>
           <div class="contrib-card">
-            <div class="contrib-avatar">👩‍💻</div>
-            <h5>Ananya Kulkarni</h5>
-            <p>Student Developer<br/>B.E. Mechanical Engineering</p>
+            <div class="contrib-avatar">👨‍💻</div>
+            <h5>Divyesh Nimkane</h5>
+            <p>Student Developer<br/>B.E. Engineering</p>
           </div>
         </div>
       </div>
@@ -1244,12 +1180,10 @@
           <p>Share your experience and help us improve</p>
         </div>
       </div>
-
       <div class="card">
         <div class="submit-success" id="fb-success">
-          ✅ Thank you for your feedback! We appreciate your response and will use it to improve the virtual lab.
+          ✅ Thank you for your feedback! Your response has been sent to <strong>aditya.waghmare25@pccoepune.org</strong>. We appreciate your input and will use it to improve the virtual lab.
         </div>
-
         <div class="feedback-form" id="fb-form">
           <div>
             <label>Full Name</label>
@@ -1258,6 +1192,10 @@
           <div>
             <label>Roll Number / Student ID</label>
             <input type="text" id="fb-roll" placeholder="e.g. 2023BCE042"/>
+          </div>
+          <div>
+            <label>Email Address <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
+            <input type="email" id="fb-email" placeholder="your.email@pccoepune.org"/>
           </div>
           <div>
             <label>Overall Rating</label>
@@ -1284,1668 +1222,9 @@
             <textarea id="fb-comments" placeholder="Share your thoughts, suggestions, or any issues you faced..."></textarea>
           </div>
           <button class="btn-submit" onclick="submitFeedback()">Submit Feedback →</button>
-        </div>
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<footer>
-  Virtual Labs © 2025 &nbsp;|&nbsp; <strong>Applied Sciences &amp; Humanities Department</strong> &nbsp;|&nbsp; Pimpri Chinchwad College of Engineering
-</footer>
-
-<script>
-// ─── State ───────────────────────────────────────────
-let q_actual = null, q1_actual = null, T_actual = null;
-let attAttempts = {1:0, 2:0, 3:0};
-let starRating = 0;
-
-// ─── Stars ───────────────────────────────────────────
-document.querySelectorAll('#stars span').forEach(s => {
-  s.addEventListener('click', () => {
-    starRating = +s.dataset.v;
-    document.querySelectorAll('#stars span').forEach((x, i) => {
-      x.classList.toggle('lit', i < starRating);
-    });
-  });
-});
-
-// ─── Step navigation ─────────────────────────────────
-function showStep(n) {
-  [1,2,3,4].forEach(i => {
-    document.getElementById('panel'+i).classList.toggle('active', i===n);
-    document.getElementById('tab'+i).classList.remove('active');
-  });
-  document.getElementById('tab'+n).classList.add('active');
-  if (n===4) drawVisualisations();
-}
-
-// ─── Step 1 — Compute q ──────────────────────────────
-function computeQ() {
-  const T0 = +document.getElementById('T0').value;
-  const T1 = +document.getElementById('T1').value;
-  const R0 = +document.getElementById('R0').value;
-  const R1 = +document.getElementById('R1').value;
-  const k  = +document.getElementById('k').value;
-
-  if (!T0&&T0!==0||!T1&&T1!==0||!R0||!R1||!k||R1<=R0||R0<=0||k<=0) {
-    alert('Please enter valid values. Ensure R₁ > R₀ > 0 and k > 0.');
-    return;
-  }
-
-  q_actual = (2 * Math.PI * k * (T0 - T1)) / Math.log(R1 / R0);
-
-  document.getElementById('res-q').textContent = q_actual.toFixed(4) + ' W/m';
-  document.getElementById('res1').classList.add('show');
-  document.getElementById('att1').style.display = 'block';
-  attAttempts[1] = 0;
-  clearFeedback('att1-fb');
-}
-
-// ─── Step 2 — Compute q1 ─────────────────────────────
-function computeQ1() {
-  if (q_actual === null) { alert('Please complete Step 1 first.'); return; }
-  const MF = +document.getElementById('MF').value;
-  if (!MF || MF <= 0) { alert('Enter a valid multiplying factor.'); return; }
-  q1_actual = MF * q_actual;
-
-  document.getElementById('res-q1').textContent = q1_actual.toFixed(4) + ' W';
-  document.getElementById('res2').classList.add('show');
-  document.getElementById('att2').style.display = 'block';
-  attAttempts[2] = 0;
-  clearFeedback('att2-fb');
-}
-
-// ─── Step 3 — Compute T(R) ───────────────────────────
-function computeT() {
-  if (q_actual === null) { alert('Please complete Step 1 first.'); return; }
-  const T0 = +document.getElementById('T0').value;
-  const R0 = +document.getElementById('R0').value;
-  const k  = +document.getElementById('k').value;
-  const R  = +document.getElementById('R').value;
-
-  if (!R || R <= 0) { alert('Enter a valid radius R.'); return; }
-
-  T_actual = T0 - (q_actual * Math.log(R / R0)) / (2 * Math.PI * k);
-
-  document.getElementById('res-T').textContent = T_actual.toFixed(4) + ' °C';
-  document.getElementById('res3').classList.add('show');
-  document.getElementById('att3').style.display = 'block';
-  attAttempts[3] = 0;
-  clearFeedback('att3-fb');
-
-  // Show summary
-  document.getElementById('sum-q').textContent  = q_actual.toFixed(4)  + ' W/m';
-  document.getElementById('sum-q1').textContent = q1_actual !== null ? q1_actual.toFixed(4) + ' W' : '—';
-  document.getElementById('sum-T').textContent  = T_actual.toFixed(4)  + ' °C';
-  document.getElementById('summary-card').style.display = 'block';
-}
-
-// ─── Guided attempt checking ──────────────────────────
-function checkAttempt(step) {
-  const inputId = 'att'+step+'-input';
-  const fbId    = 'att'+step+'-fb';
-  const userVal = +document.getElementById(inputId).value;
-  const correct = step===1 ? q_actual : step===2 ? q1_actual : T_actual;
-  const unit    = step===1 ? 'W/m' : step===2 ? 'W' : '°C';
-  attAttempts[step]++;
-
-  const fb = document.getElementById(fbId);
-  fb.className = 'feedback-msg';
-
-  const tolerance = 0.01 * Math.abs(correct);
-  if (Math.abs(userVal - correct) <= Math.max(tolerance, 0.001)) {
-    fb.className = 'feedback-msg correct';
-    fb.textContent = '✅ Correct! Well done.';
-    document.getElementById('tab'+step).classList.add('done');
-  } else if (attAttempts[step] >= 3) {
-    fb.className = 'feedback-msg hint';
-    fb.textContent = `💡 Hint: The correct answer is ${correct.toFixed(4)} ${unit}. Review the formula in Theory.`;
-  } else {
-    fb.className = 'feedback-msg wrong';
-    fb.textContent = `❌ Not correct. Try again. (Attempt ${attAttempts[step]}/3)`;
-  }
-}
-
-function clearFeedback(id) {
-  const el = document.getElementById(id);
-  el.className = 'feedback-msg';
-  el.textContent = '';
-}
-
-// ─── Quiz ─────────────────────────────────────────────
-function checkQuiz(name, correct, fbId, optId) {
-  const sel = document.querySelector(`input[name="${name}"]:checked`);
-  const fb  = document.getElementById(fbId);
-  const opts = document.querySelectorAll(`#${optId} .quiz-opt`);
-
-  if (!sel) { alert('Please select an answer.'); return; }
-
-  fb.classList.add('show');
-  opts.forEach(opt => {
-    const val = opt.querySelector('input').value;
-    if (val === correct) opt.classList.add('correct-ans');
-    if (val === sel.value && val !== correct) opt.classList.add('wrong-ans');
-  });
-
-  if (sel.value === correct) {
-    fb.className = 'quiz-feedback show right';
-    fb.textContent = '✅ Correct!';
-  } else {
-    fb.className = 'quiz-feedback show bad';
-    fb.textContent = '❌ Incorrect. The highlighted option is correct.';
-  }
-
-  opts.forEach(opt => opt.querySelector('input').disabled = true);
-}
-
-// ─── Feedback form ────────────────────────────────────
-function submitFeedback() {
-  const name = document.getElementById('fb-name').value.trim();
-  const roll = document.getElementById('fb-roll').value.trim();
-  if (!name) { alert('Please enter your name.'); return; }
-
-  document.getElementById('fb-form').style.display = 'none';
-  document.getElementById('fb-success').classList.add('show');
-}
-
-// ─── Visualisations ──────────────────────────────────
-function drawVisualisations() {
-  if (q_actual === null) {
-    drawDefaultPipe();
-    return;
-  }
-
-  const T0 = +document.getElementById('T0').value;
-  const T1 = +document.getElementById('T1').value;
-  const R0 = +document.getElementById('R0').value;
-  const R1 = +document.getElementById('R1').value;
-
-  drawPipe(T0, T1, R0, R1);
-  drawGraph(T0, T1, R0, R1);
-}
-
-function tempToColor(t, tMin, tMax) {
-  const f = Math.max(0, Math.min(1, (t - tMin) / (tMax - tMin)));
-  // Blue (cold) → Orange → Red (hot)
-  const r = Math.round(21 + f * (211 - 21));
-  const g = Math.round(101 + f * (47 - 101));
-  const b = Math.round(192 + f * (47 - 192));
-  return `rgb(${r},${g},${b})`;
-}
-
-function drawPipe(T0, T1, R0, R1) {
-  const canvas = document.getElementById('pipeCanvas');
-  const ctx = canvas.getContext('2d');
-  const cx = canvas.width / 2, cy = canvas.height / 2;
-  const scale = Math.min(cx, cy) * 0.85;
-  const px0 = (R0 / R1) * scale;
-  const px1 = scale;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Background
-  ctx.fillStyle = '#f4f6fb';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Draw gradient rings
-  const steps = 80;
-  for (let i = 0; i <= steps; i++) {
-    const frac = i / steps;
-    const r_m = R0 + frac * (R1 - R0);
-    const T_r = T0 - (q_actual * Math.log(r_m / R0)) / (2 * Math.PI * +document.getElementById('k').value);
-    const px  = px0 + frac * (px1 - px0);
-    const px_prev = i === 0 ? 0 : px0 + ((i-1)/steps) * (px1 - px0);
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, px, 0, 2*Math.PI);
-    ctx.arc(cx, cy, px_prev, 0, 2*Math.PI, true);
-    ctx.fillStyle = tempToColor(T_r, T1, T0);
-    ctx.fill();
-  }
-
-  // Inner hollow
-  ctx.beginPath();
-  ctx.arc(cx, cy, px0 * 0.5, 0, 2 * Math.PI);
-  ctx.fillStyle = '#dde3ee';
-  ctx.fill();
-
-  // Labels
-  ctx.font = '600 13px Source Sans 3, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#1c2b3a';
-  ctx.fillText(`T₀ = ${T0}°C`, cx, cy + 6);
-
-  ctx.font = '12px Source Sans 3, sans-serif';
-  ctx.fillStyle = '#1565c0';
-  ctx.fillText(`T₁ = ${T1}°C`, cx + px1 + 36, cy);
-
-  // Radius annotations
-  ctx.setLineDash([4,3]);
-  ctx.strokeStyle = '#90a4ae';
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + px0, cy); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - px1); ctx.stroke();
-  ctx.setLineDash([]);
-
-  ctx.font = '11px Source Sans 3, sans-serif';
-  ctx.fillStyle = '#455a64';
-  ctx.textAlign = 'left';
-  ctx.fillText(`R₀=${R0}m`, cx + 4, cy - 5);
-  ctx.textAlign = 'center';
-  ctx.fillText(`R₁=${R1}m`, cx, cy - px1 - 8);
-}
-
-function drawDefaultPipe() {
-  const canvas = document.getElementById('pipeCanvas');
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#f4f6fb';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.font = '14px Source Sans 3, sans-serif';
-  ctx.fillStyle = '#90a4ae';
-  ctx.textAlign = 'center';
-  ctx.fillText('Complete Step 1 to generate visualisation', canvas.width/2, canvas.height/2);
-}
-
-function drawGraph(T0, T1, R0, R1) {
-  const canvas = document.getElementById('graphCanvas');
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const pad = {t:20, r:30, b:44, l:60};
-  const gW = W - pad.l - pad.r, gH = H - pad.t - pad.b;
-
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#fafbff';
-  ctx.fillRect(0, 0, W, H);
-
-  // Grid
-  ctx.strokeStyle = '#e0e7ef';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 5; i++) {
-    const y = pad.t + (i/5) * gH;
-    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+gW, y); ctx.stroke();
-  }
-
-  // Plot T(r) curve
-  const k = +document.getElementById('k').value;
-  const steps = 100;
-  ctx.beginPath();
-  ctx.strokeStyle = '#d32f2f';
-  ctx.lineWidth = 2.5;
-
-  for (let i = 0; i <= steps; i++) {
-    const frac = i / steps;
-    const r = R0 + frac * (R1 - R0);
-    const T = T0 - (q_actual * Math.log(r / R0)) / (2 * Math.PI * k);
-    const x = pad.l + frac * gW;
-    const y = pad.t + ((T0 - T) / (T0 - T1)) * gH;
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  // Plot marked radius R if available
-  const R = +document.getElementById('R').value;
-  if (R >= R0 && R <= R1 && T_actual !== null) {
-    const xR = pad.l + ((R - R0)/(R1 - R0)) * gW;
-    const yR = pad.t + ((T0 - T_actual)/(T0 - T1)) * gH;
-    ctx.beginPath();
-    ctx.arc(xR, yR, 5, 0, 2*Math.PI);
-    ctx.fillStyle = '#e8a020';
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.font = '11px JetBrains Mono, monospace';
-    ctx.fillStyle = '#b8860b';
-    ctx.textAlign = 'center';
-    ctx.fillText(`T(${R}m)=${T_actual.toFixed(1)}°C`, xR, yR - 10);
-  }
-
-  // Axes
-  ctx.strokeStyle = '#455a64';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t+gH); ctx.lineTo(pad.l+gW, pad.t+gH); ctx.stroke();
-
-  // Axis labels
-  ctx.font = '12px Source Sans 3, sans-serif';
-  ctx.fillStyle = '#455a64';
-  ctx.textAlign = 'center';
-  ctx.fillText('Radius (m)', pad.l + gW/2, H - 5);
-
-  ctx.save();
-  ctx.translate(14, pad.t + gH/2);
-  ctx.rotate(-Math.PI/2);
-  ctx.textAlign = 'center';
-  ctx.fillText('Temperature (°C)', 0, 0);
-  ctx.restore();
-
-  // Tick labels R0, R1
-  ctx.fillStyle = '#607d8b';
-  ctx.font = '10px JetBrains Mono, monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(R0.toFixed(3), pad.l, pad.t+gH+14);
-  ctx.fillText(R1.toFixed(3), pad.l+gW, pad.t+gH+14);
-
-  // T0, T1 markers
-  ctx.textAlign = 'right';
-  ctx.fillText(T0.toFixed(0)+'°', pad.l-4, pad.t+6);
-  ctx.fillText(T1.toFixed(0)+'°', pad.l-4, pad.t+gH+4);
-}
-
-// Sidebar active tracking
-const sections = ['aim','theory','pretest','simulation','posttest','references','contributors','feedback'];
-window.addEventListener('scroll', () => {
-  let cur = '';
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.getBoundingClientRect().top < 150) cur = id;
-  });
-  document.querySelectorAll('.sidebar a').forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
-  });
-});
-
-// Init visualisation on load if no data
-drawDefaultPipe();
-const gc = document.getElementById('graphCanvas');
-const gctx = gc.getContext('2d');
-gctx.clearRect(0,0,gc.width,gc.height);
-gctx.fillStyle='#fafbff'; gctx.fillRect(0,0,gc.width,gc.height);
-gctx.font='14px Source Sans 3,sans-serif';
-gctx.fillStyle='#90a4ae';
-gctx.textAlign='center';
-gctx.fillText('Complete Step 1 to generate graph',gc.width/2,gc.height/2);
-</script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heat Flow Through a Cylindrical Pipe — Virtual Labs LAUC</title>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --navy:   #0a1628;
-      --blue:   #1a3a6b;
-      --accent: #e8a020;
-      --accent2:#d94f00;
-      --light:  #f4f6fb;
-      --white:  #ffffff;
-      --text:   #1c2b3a;
-      --muted:  #5a6e85;
-      --border: #dce3ef;
-      --green:  #2e7d32;
-      --red:    #c62828;
-      --heat1:  #ff6b35;
-      --heat2:  #f7c59f;
-      --heat3:  #efefd0;
-      --mono:   'JetBrains Mono', monospace;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Source Sans 3', sans-serif;
-      background: var(--light);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ── HEADER ── */
-    header {
-      background: var(--navy);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 12px 32px;
-      border-bottom: 3px solid var(--accent);
-    }
-
-    .logo-circle {
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: var(--white);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Merriweather', serif;
-      font-size: 9px; font-weight: 700;
-      color: var(--navy); text-align: center;
-      line-height: 1.3; padding: 6px;
-      flex-shrink: 0;
-      border: 2px solid var(--accent);
-    }
-
-    .header-text h1 { font-family: 'Merriweather', serif; font-size: 0.95rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
-    .header-text p  { font-size: 0.78rem; color: #b0bec5; margin-top: 2px; }
-
-    nav {
-      background: var(--blue);
-      padding: 0 32px;
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-    }
-
-    nav a {
-      color: #ccd8ea;
-      text-decoration: none;
-      padding: 10px 16px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-bottom: 3px solid transparent;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    nav a:hover, nav a.active {
-      color: var(--white);
-      border-bottom-color: var(--accent);
-      background: rgba(255,255,255,0.06);
-    }
-
-    /* ── LAYOUT ── */
-    .page-wrap { display: flex; flex: 1; }
-
-    /* Sidebar */
-    .sidebar {
-      width: 240px;
-      flex-shrink: 0;
-      background: var(--white);
-      border-right: 1px solid var(--border);
-      padding: 24px 0;
-      position: sticky;
-      top: 103px;
-      height: calc(100vh - 103px);
-      overflow-y: auto;
-    }
-
-    .sidebar-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 0 20px 10px;
-    }
-
-    .sidebar a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      padding: 10px 20px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.18s;
-      border-left: 3px solid transparent;
-    }
-
-    .sidebar a:hover, .sidebar a.active {
-      background: #edf3ff;
-      color: var(--blue);
-      border-left-color: var(--accent);
-    }
-
-    .sidebar a .si { font-size: 1.1rem; width: 22px; }
-
-    /* Main content */
-    main {
-      flex: 1;
-      padding: 0 0 60px;
-      min-width: 0;
-    }
-
-    /* Experiment title bar */
-    .exp-title-bar {
-      background: linear-gradient(135deg, var(--navy) 0%, #1e3d6e 100%);
-      color: var(--white);
-      padding: 28px 40px;
-      border-bottom: 4px solid var(--accent);
-    }
-
-    .exp-title-bar .badge {
-      display: inline-block;
-      background: rgba(232,160,32,0.18);
-      border: 1px solid rgba(232,160,32,0.5);
-      color: var(--accent);
-      padding: 3px 14px;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .exp-title-bar h2 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.55rem;
-      margin-bottom: 6px;
-    }
-
-    .exp-title-bar p { font-size: 0.9rem; color: #90aac8; }
-
-    /* Sections */
-    .section {
-      padding: 40px 40px 0;
-      scroll-margin-top: 110px;
-    }
-
-    .section:last-child { padding-bottom: 40px; }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .section-icon {
-      width: 44px; height: 44px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-    }
-
-    .section-header h3 {
-      font-family: 'Merriweather', serif;
-      font-size: 1.25rem;
-      color: var(--navy);
-    }
-
-    .section-header p {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px 28px;
-      margin-bottom: 20px;
-    }
-
-    /* Theory */
-    .theory-block h4 {
-      font-family: 'Merriweather', serif;
-      font-size: 1rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .theory-block p {
-      color: var(--muted);
-      line-height: 1.75;
-      font-size: 0.93rem;
-      margin-bottom: 16px;
-    }
-
-    .formula-box {
-      background: #f8faff;
-      border: 1px solid #c9d7f0;
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      padding: 16px 20px;
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      color: var(--navy);
-      margin: 14px 0 20px;
-      line-height: 1.7;
-    }
-
-    .formula-box .label {
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .var-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 16px; }
-    .var-table th { background: var(--navy); color: var(--white); padding: 8px 14px; text-align: left; font-size: 0.82rem; }
-    .var-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); }
-    .var-table tr:nth-child(even) td { background: #f8faff; }
-    .var-table code { font-family: var(--mono); font-size: 0.85em; background: #edf2fb; padding: 1px 5px; border-radius: 3px; }
-
-    /* ── SIMULATION ── */
-    .sim-stepper {
-      display: flex;
-      gap: 0;
-      margin-bottom: 28px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .step-btn {
-      flex: 1;
-      padding: 12px 8px;
-      background: var(--white);
-      border: none;
-      border-right: 1px solid var(--border);
-      cursor: pointer;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      transition: all 0.2s;
-      text-align: center;
-    }
-
-    .step-btn:last-child { border-right: none; }
-    .step-btn.active { background: var(--blue); color: var(--white); }
-    .step-btn.done   { background: #e8f5e9; color: var(--green); }
-    .step-num { display: block; font-size: 1.1rem; margin-bottom: 3px; }
-
-    .sim-panel { display: none; }
-    .sim-panel.active { display: block; }
-
-    .sim-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 5px;
-    }
-
-    .input-group label span { color: var(--muted); font-weight: 400; }
-
-    .input-group input {
-      width: 100%;
-      padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 5px;
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      color: var(--text);
-      background: #fafbff;
-      transition: border-color 0.2s;
-    }
-
-    .input-group input:focus { outline: none; border-color: var(--accent); background: var(--white); }
-
-    .btn-calc {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
-      color: var(--white);
-      padding: 11px 30px;
-      border: none;
-      border-radius: 5px;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-      margin-bottom: 20px;
-    }
-
-    .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(10,22,40,0.2); }
-
-    .result-box {
-      background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
-      border: 1.5px solid var(--accent);
-      border-radius: 8px;
-      padding: 20px 24px;
-      margin-bottom: 18px;
-      display: none;
-    }
-
-    .result-box.show { display: block; }
-
-    .result-box h5 {
-      font-family: 'Merriweather', serif;
-      font-size: 0.88rem;
-      color: var(--navy);
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(232,160,32,0.2);
-      font-size: 0.9rem;
-    }
-
-    .result-row:last-child { border-bottom: none; }
-    .result-label { color: var(--muted); font-size: 0.85rem; }
-    .result-value { font-family: var(--mono); font-weight: 700; color: var(--navy); font-size: 1rem; }
-
-    /* Attempt quiz inside simulation */
-    .attempt-block {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 20px 24px;
-      margin-top: 18px;
-    }
-
-    .attempt-block h5 { font-family: 'Merriweather', serif; font-size: 0.92rem; color: var(--navy); margin-bottom: 12px; }
-
-    .attempt-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .attempt-row input {
-      flex: 1;
-      padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 5px;
-      font-family: var(--mono);
-      font-size: 0.92rem;
-    }
-
-    .attempt-row input:focus { outline: none; border-color: var(--blue); }
-
-    .btn-check {
-      padding: 9px 20px;
-      background: var(--accent);
-      color: var(--white);
-      border: none;
-      border-radius: 5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: 'Source Sans 3', sans-serif;
-      transition: background 0.2s;
-    }
-
-    .btn-check:hover { background: var(--accent2); }
-
-    .feedback-msg {
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      display: none;
-    }
-
-    .feedback-msg.correct { background: #e8f5e9; color: var(--green); display: block; border: 1px solid #a5d6a7; }
-    .feedback-msg.wrong   { background: #ffebee; color: var(--red);   display: block; border: 1px solid #ef9a9a; }
-    .feedback-msg.hint    { background: #fff8e1; color: #b8860b;      display: block; border: 1px solid var(--accent); }
-
-    /* Visualisation canvas */
-    .viz-wrap {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .viz-wrap canvas { display: block; margin: 0 auto; max-width: 100%; }
-    .viz-wrap .viz-caption { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
-
-    /* ── QUIZ ── */
-    .quiz-q {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
-    }
-
-    .quiz-q-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .quiz-q-text {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 14px;
-      line-height: 1.55;
-    }
-
-    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
-
-    .quiz-opt {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.18s;
-      font-size: 0.9rem;
-    }
-
-    .quiz-opt:hover { border-color: var(--blue); background: #edf3ff; }
-    .quiz-opt input[type=radio] { accent-color: var(--blue); width: 15px; height: 15px; }
-    .quiz-opt.correct-ans { border-color: var(--green); background: #e8f5e9; color: var(--green); }
-    .quiz-opt.wrong-ans   { border-color: var(--red);   background: #ffebee; color: var(--red); }
-
-    .quiz-feedback {
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.87rem;
-      font-weight: 600;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .quiz-feedback.show { display: block; }
-    .quiz-feedback.right { background: #e8f5e9; color: var(--green); border: 1px solid #a5d6a7; }
-    .quiz-feedback.bad   { background: #ffebee; color: var(--red);   border: 1px solid #ef9a9a; }
-
-    .btn-quiz-submit {
-      background: var(--blue);
-      color: var(--white);
-      border: none;
-      padding: 11px 28px;
-      border-radius: 5px;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 6px;
-    }
-
-    .btn-quiz-submit:hover { background: var(--navy); }
-
-    .quiz-score {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-      color: var(--white);
-      border-radius: 8px;
-      padding: 24px 28px;
-      text-align: center;
-      display: none;
-      margin-top: 20px;
-    }
-
-    .quiz-score.show { display: block; }
-    .quiz-score .score-num { font-family: 'Merriweather', serif; font-size: 2.8rem; color: var(--accent); }
-    .quiz-score p { color: #b0c4de; margin-top: 8px; font-size: 0.92rem; }
-
-    /* References */
-    .ref-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ref-item:last-child { border-bottom: none; }
-    .ref-num { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-    .ref-text h5 { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
-    .ref-text p  { font-size: 0.85rem; color: var(--muted); }
-
-    /* Contributors */
-    .contrib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-    .contrib-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; text-align: center; }
-    .contrib-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 12px; }
-    .contrib-card h5 { font-family: 'Merriweather', serif; font-size: 0.9rem; color: var(--navy); margin-bottom: 4px; }
-    .contrib-card p  { font-size: 0.78rem; color: var(--muted); }
-
-    /* Feedback form */
-    .feedback-form { display: flex; flex-direction: column; gap: 14px; }
-    .feedback-form label { font-size: 0.85rem; font-weight: 700; color: var(--navy); display: block; margin-bottom: 5px; }
-    .feedback-form input,
-    .feedback-form select,
-    .feedback-form textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 5px;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: #fafbff;
-      transition: border-color 0.2s;
-    }
-
-    .feedback-form input:focus,
-    .feedback-form select:focus,
-    .feedback-form textarea:focus { outline: none; border-color: var(--accent); }
-
-    .feedback-form textarea { resize: vertical; min-height: 100px; }
-
-    .stars { display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer; }
-    .stars span { transition: transform 0.15s; color: #d0d0d0; }
-    .stars span.lit { color: var(--accent); }
-    .stars span:hover { transform: scale(1.2); }
-
-    .btn-submit {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-      color: var(--white);
-      border: none;
-      padding: 12px 30px;
-      border-radius: 5px;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      align-self: flex-start;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,160,32,0.35); }
-
-    .submit-success {
-      background: #e8f5e9; color: var(--green); border: 1px solid #a5d6a7;
-      padding: 14px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
-      display: none;
-    }
-
-    .submit-success.show { display: block; }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--navy);
-      color: #7a96b2;
-      text-align: center;
-      padding: 18px 32px;
-      font-size: 0.82rem;
-      border-top: 3px solid var(--accent);
-    }
-
-    footer strong { color: var(--accent); }
-
-    /* ── section divider ── */
-    .sec-divider { height: 1px; background: var(--border); margin: 36px 40px 0; }
-
-    /* Pipe viz colors */
-    .pipe-legend {
-      display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
-      font-size: 0.8rem; color: var(--muted); margin-top: 12px;
-    }
-
-    .pipe-legend span { display: flex; align-items: center; gap: 6px; }
-    .legend-swatch { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
-
-    /* Responsive */
-    @media (max-width: 820px) {
-      .sidebar { display: none; }
-      .sim-inputs { grid-template-columns: 1fr; }
-      .section { padding: 28px 18px 0; }
-      .exp-title-bar { padding: 20px 18px; }
-    }
-  </style>
-</head>
-<body>
-
-<!-- HEADER -->
-<header>
-  <div class="header-top">
-    <div class="logo-circle">PCCOE<br/>Virtual<br/>Labs</div>
-    <div class="header-text">
-      <h1>Applied Sciences &amp; Humanities</h1>
-      <p>Pimpri Chinchwad College of Engineering — Virtual Laboratory Portal</p>
-    </div>
-  </div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="#aim">Aim</a>
-    <a href="#theory">Theory</a>
-    <a href="#pretest">Pretest</a>
-    <a href="#simulation">Simulation</a>
-    <a href="#posttest">Posttest</a>
-    <a href="#references">References</a>
-    <a href="#contributors">Contributors</a>
-    <a href="#feedback">Feedback</a>
-  </nav>
-</header>
-
-<div class="page-wrap">
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-label">Experiment Modules</div>
-    <a href="#aim"          class="active"><span class="si">🎯</span> Aim</a>
-    <a href="#theory">      <span class="si">📘</span> Theory</a>
-    <a href="#pretest">     <span class="si">📝</span> Pretest</a>
-    <a href="#simulation">  <span class="si">⚙️</span> Simulation</a>
-    <a href="#posttest">    <span class="si">✅</span> Posttest</a>
-    <a href="#references">  <span class="si">📚</span> References</a>
-    <a href="#contributors"><span class="si">👥</span> Contributors</a>
-    <a href="#feedback">    <span class="si">💬</span> Feedback</a>
-  </aside>
-
-  <main>
-
-    <!-- TITLE BAR -->
-    <div class="exp-title-bar">
-      <div class="badge">Engineering Mathematics — Heat Transfer</div>
-      <h2>🔥 Heat Flow Through a Cylindrical Pipe</h2>
-      <p>Steady-state radial heat conduction · Fourier's Law in Cylindrical Coordinates · Interactive Simulation</p>
-    </div>
-
-    <!-- ─────────────── AIM ─────────────── -->
-    <div class="section" id="aim">
-      <div class="section-header">
-        <div class="section-icon">🎯</div>
-        <div>
-          <h3>Aim</h3>
-          <p>Objective of the Experiment</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="theory-block">
-          <h4>Primary Objective</h4>
-          <p>
-            To study the steady-state radial heat flow through a cylindrical pipe (or coaxial cylinders) using Fourier's law in cylindrical coordinates. Students will:
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:-6px;">
+            📧 Your feedback will be sent to <strong>aditya.waghmare25@pccoepune.org</strong>
           </p>
-          <ul style="color:var(--muted);font-size:0.92rem;line-height:1.9;padding-left:22px;">
-            <li>Derive and apply the formula for radial heat flux <em>q</em> through a cylindrical wall.</li>
-            <li>Calculate the total heat loss by applying an appropriate multiplying factor.</li>
-            <li>Determine the temperature distribution at any radial position between the inner and outer surfaces.</li>
-            <li>Visualise the temperature gradient across the pipe cross-section.</li>
-            <li>Verify the logarithmic nature of the temperature profile in cylindrical geometry.</li>
-          </ul>
-
-          <div class="formula-box" style="margin-top:18px;">
-            <div class="label">Experiment at a Glance</div>
-            Given : T₀ (inner temp), T₁ (outer temp), R₀ (inner radius), R₁ (outer radius), k (thermal conductivity)<br/>
-            Find  : q (heat flux per metre), q₁ (total heat loss), T(R) (temperature at radius R)
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── THEORY ─────────────── -->
-    <div class="section" id="theory">
-      <div class="section-header">
-        <div class="section-icon">📘</div>
-        <div>
-          <h3>Theory</h3>
-          <p>Background Concepts and Derivations</p>
-        </div>
-      </div>
-
-      <div class="card theory-block">
-        <h4>1. Fourier's Law of Heat Conduction</h4>
-        <p>
-          Fourier's law states that the rate of heat transfer through a material is proportional to the negative gradient of temperature and to the area perpendicular to that gradient through which heat flows.
-        </p>
-        <div class="formula-box">
-          <div class="label">Cartesian form</div>
-          q = −k · A · (dT/dx)
-        </div>
-        <p>where <em>k</em> is thermal conductivity (W/m·K), <em>A</em> is cross-sectional area, and <em>dT/dx</em> is the temperature gradient.</p>
-
-        <h4 style="margin-top:20px;">2. Heat Conduction in Cylindrical Geometry</h4>
-        <p>
-          For a hollow cylinder with inner radius R₀ and outer radius R₁, the area through which heat flows at radius r is <em>A = 2πrL</em>.
-          Applying Fourier's law for steady-state radial conduction over unit length (L = 1 m):
-        </p>
-        <div class="formula-box">
-          <div class="label">Derivation — Separation of variables</div>
-          q · dr/r  =  −k · dT &nbsp;&nbsp;&nbsp;&nbsp; (separating variables)<br/>
-          Integrating from R₀ to R₁ :<br/>
-          q · ln(R₁/R₀)  =  2πk(T₀ − T₁)<br/><br/>
-          ∴ &nbsp;<strong>q = (2πk(T₀ − T₁)) / ln(R₁/R₀)</strong>  &nbsp; [W/m]
-        </div>
-
-        <h4 style="margin-top:16px;">3. Total Heat Loss</h4>
-        <p>
-          When the pipe has a certain length (expressed through a multiplying factor MF representing πr²L or total surface area), the total heat loss is:
-        </p>
-        <div class="formula-box">
-          <div class="label">Total heat loss</div>
-          <strong>q₁ = MF × q</strong>  &nbsp; [W]
-        </div>
-
-        <h4 style="margin-top:16px;">4. Temperature at Any Radius R</h4>
-        <p>
-          The temperature varies logarithmically from the inner surface to the outer surface. At any intermediate radius R (R₀ ≤ R ≤ R₁):
-        </p>
-        <div class="formula-box">
-          <div class="label">Radial temperature distribution</div>
-          <strong>T(R) = T₀ − [ q · ln(R/R₀) ] / (2πk)</strong>  &nbsp; [°C]
-        </div>
-
-        <table class="var-table" style="margin-top:18px;">
-          <tr><th>Symbol</th><th>Quantity</th><th>Unit</th></tr>
-          <tr><td><code>T₀</code></td><td>Temperature at inner surface</td><td>°C</td></tr>
-          <tr><td><code>T₁</code></td><td>Temperature at outer surface</td><td>°C</td></tr>
-          <tr><td><code>R₀</code></td><td>Inner radius of pipe</td><td>m</td></tr>
-          <tr><td><code>R₁</code></td><td>Outer radius of pipe (or insulation)</td><td>m</td></tr>
-          <tr><td><code>k</code></td><td>Thermal conductivity of material</td><td>W/(m·K)</td></tr>
-          <tr><td><code>q</code></td><td>Heat flux (heat flow per unit length)</td><td>W/m</td></tr>
-          <tr><td><code>MF</code></td><td>Multiplying factor (length or area scale)</td><td>—</td></tr>
-          <tr><td><code>q₁</code></td><td>Total heat loss</td><td>W</td></tr>
-          <tr><td><code>T(R)</code></td><td>Temperature at radius R</td><td>°C</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── PRETEST ─────────────── -->
-    <div class="section" id="pretest">
-      <div class="section-header">
-        <div class="section-icon">📝</div>
-        <div>
-          <h3>Pretest</h3>
-          <p>Assess your prerequisite knowledge before the simulation</p>
-        </div>
-      </div>
-
-      <!-- Q1 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 1 of 5</div>
-        <div class="quiz-q-text">Fourier's law of heat conduction states that heat flux is proportional to:</div>
-        <div class="quiz-options" id="pre-q1">
-          <label class="quiz-opt"><input type="radio" name="pre1" value="a"/> Temperature difference squared</label>
-          <label class="quiz-opt"><input type="radio" name="pre1" value="b"/> Negative temperature gradient</label>
-          <label class="quiz-opt"><input type="radio" name="pre1" value="c"/> Temperature itself</label>
-          <label class="quiz-opt"><input type="radio" name="pre1" value="d"/> Rate of change of thermal conductivity</label>
-        </div>
-        <div class="quiz-feedback" id="pre-fb1"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('pre1','b','pre-fb1','pre-q1')">Check Answer</button>
-      </div>
-
-      <!-- Q2 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 2 of 5</div>
-        <div class="quiz-q-text">In cylindrical coordinates, the area perpendicular to radial heat flow at radius r and unit length is:</div>
-        <div class="quiz-options" id="pre-q2">
-          <label class="quiz-opt"><input type="radio" name="pre2" value="a"/> πr²</label>
-          <label class="quiz-opt"><input type="radio" name="pre2" value="b"/> 2πr</label>
-          <label class="quiz-opt"><input type="radio" name="pre2" value="c"/> 4πr²</label>
-          <label class="quiz-opt"><input type="radio" name="pre2" value="d"/> πr</label>
-        </div>
-        <div class="quiz-feedback" id="pre-fb2"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('pre2','b','pre-fb2','pre-q2')">Check Answer</button>
-      </div>
-
-      <!-- Q3 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 3 of 5</div>
-        <div class="quiz-q-text">Which mathematical function describes the temperature profile in radial cylindrical conduction?</div>
-        <div class="quiz-options" id="pre-q3">
-          <label class="quiz-opt"><input type="radio" name="pre3" value="a"/> Linear (T ∝ r)</label>
-          <label class="quiz-opt"><input type="radio" name="pre3" value="b"/> Exponential (T ∝ eʳ)</label>
-          <label class="quiz-opt"><input type="radio" name="pre3" value="c"/> Logarithmic (T ∝ ln r)</label>
-          <label class="quiz-opt"><input type="radio" name="pre3" value="d"/> Quadratic (T ∝ r²)</label>
-        </div>
-        <div class="quiz-feedback" id="pre-fb3"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('pre3','c','pre-fb3','pre-q3')">Check Answer</button>
-      </div>
-
-      <!-- Q4 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 4 of 5</div>
-        <div class="quiz-q-text">If thermal conductivity <em>k</em> doubles (while all else stays the same), the heat flux <em>q</em>:</div>
-        <div class="quiz-options" id="pre-q4">
-          <label class="quiz-opt"><input type="radio" name="pre4" value="a"/> Halves</label>
-          <label class="quiz-opt"><input type="radio" name="pre4" value="b"/> Stays the same</label>
-          <label class="quiz-opt"><input type="radio" name="pre4" value="c"/> Doubles</label>
-          <label class="quiz-opt"><input type="radio" name="pre4" value="d"/> Quadruples</label>
-        </div>
-        <div class="quiz-feedback" id="pre-fb4"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('pre4','c','pre-fb4','pre-q4')">Check Answer</button>
-      </div>
-
-      <!-- Q5 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 5 of 5</div>
-        <div class="quiz-q-text">The SI unit of thermal conductivity is:</div>
-        <div class="quiz-options" id="pre-q5">
-          <label class="quiz-opt"><input type="radio" name="pre5" value="a"/> W/m²</label>
-          <label class="quiz-opt"><input type="radio" name="pre5" value="b"/> W/m·K</label>
-          <label class="quiz-opt"><input type="radio" name="pre5" value="c"/> J/kg·K</label>
-          <label class="quiz-opt"><input type="radio" name="pre5" value="d"/> W/K</label>
-        </div>
-        <div class="quiz-feedback" id="pre-fb5"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('pre5','b','pre-fb5','pre-q5')">Check Answer</button>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── SIMULATION ─────────────── -->
-    <div class="section" id="simulation">
-      <div class="section-header">
-        <div class="section-icon">⚙️</div>
-        <div>
-          <h3>Simulation</h3>
-          <p>Interactive step-by-step heat flow calculator with guided practice</p>
-        </div>
-      </div>
-
-      <!-- Step tabs -->
-      <div class="sim-stepper">
-        <button class="step-btn active" id="tab1" onclick="showStep(1)">
-          <span class="step-num">①</span>Inputs &amp; Heat Flux
-        </button>
-        <button class="step-btn" id="tab2" onclick="showStep(2)">
-          <span class="step-num">②</span>Total Heat Loss
-        </button>
-        <button class="step-btn" id="tab3" onclick="showStep(3)">
-          <span class="step-num">③</span>Temp at Radius
-        </button>
-        <button class="step-btn" id="tab4" onclick="showStep(4)">
-          <span class="step-num">④</span>Visualisation
-        </button>
-      </div>
-
-      <!-- STEP 1 -->
-      <div class="sim-panel active" id="panel1">
-        <div class="card">
-          <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Step 1 — Enter Parameters &amp; Compute Heat Flux</h4>
-          <div class="sim-inputs">
-            <div class="input-group">
-              <label>T₀ — Inner Temperature <span>(°C)</span></label>
-              <input type="number" id="T0" placeholder="e.g. 200" value="200"/>
-            </div>
-            <div class="input-group">
-              <label>T₁ — Outer Temperature <span>(°C)</span></label>
-              <input type="number" id="T1" placeholder="e.g. 50" value="50"/>
-            </div>
-            <div class="input-group">
-              <label>R₀ — Inner Radius <span>(m)</span></label>
-              <input type="number" id="R0" placeholder="e.g. 0.05" step="0.001" value="0.05"/>
-            </div>
-            <div class="input-group">
-              <label>R₁ — Outer Radius <span>(m)</span></label>
-              <input type="number" id="R1" placeholder="e.g. 0.10" step="0.001" value="0.10"/>
-            </div>
-            <div class="input-group">
-              <label>k — Thermal Conductivity <span>(W/m·K)</span></label>
-              <input type="number" id="k" placeholder="e.g. 45" step="0.1" value="45"/>
-            </div>
-          </div>
-          <button class="btn-calc" onclick="computeQ()">▶ Compute Heat Flux q</button>
-
-          <div class="result-box" id="res1">
-            <h5>📊 Computed Result</h5>
-            <div class="result-row">
-              <span class="result-label">Formula used</span>
-              <span class="result-value" style="font-size:0.82rem;">q = (2πk·ΔT) / ln(R₁/R₀)</span>
-            </div>
-            <div class="result-row">
-              <span class="result-label">Heat Flux q</span>
-              <span class="result-value" id="res-q">—</span>
-            </div>
-          </div>
-
-          <!-- Practice attempt -->
-          <div class="attempt-block" id="att1" style="display:none;">
-            <h5>🧠 Practice: Now compute q yourself using the formula, then enter your answer below.</h5>
-            <div class="feedback-msg" id="att1-fb"></div>
-            <div class="attempt-row">
-              <input type="number" id="att1-input" placeholder="Enter your q value (W/m)" step="0.0001"/>
-              <button class="btn-check" onclick="checkAttempt(1)">Check</button>
-            </div>
-            <button class="btn-calc" onclick="showStep(2)" style="margin-top:10px;background:var(--green);">Continue to Step 2 →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP 2 -->
-      <div class="sim-panel" id="panel2">
-        <div class="card">
-          <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Step 2 — Compute Total Heat Loss q₁</h4>
-          <div class="sim-inputs">
-            <div class="input-group">
-              <label>MF — Multiplying Factor</label>
-              <input type="number" id="MF" placeholder="e.g. 3.14" step="0.01" value="3.14"/>
-            </div>
-          </div>
-          <button class="btn-calc" onclick="computeQ1()">▶ Compute Total Heat Loss q₁</button>
-
-          <div class="result-box" id="res2">
-            <h5>📊 Computed Result</h5>
-            <div class="result-row">
-              <span class="result-label">Formula used</span>
-              <span class="result-value" style="font-size:0.82rem;">q₁ = MF × q</span>
-            </div>
-            <div class="result-row">
-              <span class="result-label">Total Heat Loss q₁</span>
-              <span class="result-value" id="res-q1">—</span>
-            </div>
-          </div>
-
-          <div class="attempt-block" id="att2" style="display:none;">
-            <h5>🧠 Practice: Compute q₁ = MF × q yourself and enter below.</h5>
-            <div class="feedback-msg" id="att2-fb"></div>
-            <div class="attempt-row">
-              <input type="number" id="att2-input" placeholder="Enter your q₁ value (W)" step="0.0001"/>
-              <button class="btn-check" onclick="checkAttempt(2)">Check</button>
-            </div>
-            <button class="btn-calc" onclick="showStep(3)" style="margin-top:10px;background:var(--green);">Continue to Step 3 →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="sim-panel" id="panel3">
-        <div class="card">
-          <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Step 3 — Temperature at a Given Radius</h4>
-          <div class="sim-inputs">
-            <div class="input-group">
-              <label>R — Target Radius <span>(m)</span></label>
-              <input type="number" id="R" placeholder="e.g. 0.07" step="0.001" value="0.07"/>
-            </div>
-          </div>
-          <button class="btn-calc" onclick="computeT()">▶ Compute T(R)</button>
-
-          <div class="result-box" id="res3">
-            <h5>📊 Computed Result</h5>
-            <div class="result-row">
-              <span class="result-label">Formula used</span>
-              <span class="result-value" style="font-size:0.82rem;">T(R) = T₀ − q·ln(R/R₀)/(2πk)</span>
-            </div>
-            <div class="result-row">
-              <span class="result-label">Temperature T(R)</span>
-              <span class="result-value" id="res-T">—</span>
-            </div>
-          </div>
-
-          <div class="attempt-block" id="att3" style="display:none;">
-            <h5>🧠 Practice: Compute T(R) yourself using the formula and enter below.</h5>
-            <div class="feedback-msg" id="att3-fb"></div>
-            <div class="attempt-row">
-              <input type="number" id="att3-input" placeholder="Enter your T(R) value (°C)" step="0.0001"/>
-              <button class="btn-check" onclick="checkAttempt(3)">Check</button>
-            </div>
-            <button class="btn-calc" onclick="showStep(4)" style="margin-top:10px;background:var(--green);">View Visualisation →</button>
-          </div>
-        </div>
-
-        <!-- Summary -->
-        <div class="card" id="summary-card" style="display:none;">
-          <h4 style="font-family:'Merriweather',serif;margin-bottom:14px;color:var(--navy);">📋 Summary of Results</h4>
-          <div class="result-row"><span class="result-label">Heat Flux q</span><span class="result-value" id="sum-q">—</span></div>
-          <div class="result-row"><span class="result-label">Total Heat Loss q₁</span><span class="result-value" id="sum-q1">—</span></div>
-          <div class="result-row"><span class="result-label">Temperature at R</span><span class="result-value" id="sum-T">—</span></div>
-        </div>
-      </div>
-
-      <!-- STEP 4 — Visualisation -->
-      <div class="sim-panel" id="panel4">
-        <div class="card">
-          <h4 style="font-family:'Merriweather',serif;margin-bottom:16px;color:var(--navy);">Pipe Cross-Section — Temperature Distribution</h4>
-
-          <div class="viz-wrap">
-            <canvas id="pipeCanvas" width="500" height="300"></canvas>
-            <div class="pipe-legend">
-              <span><span class="legend-swatch" style="background:#d32f2f;"></span> High Temp (inner)</span>
-              <span><span class="legend-swatch" style="background:#ff8a65;"></span> Intermediate</span>
-              <span><span class="legend-swatch" style="background:#1565c0;"></span> Low Temp (outer)</span>
-              <span><span class="legend-swatch" style="background:#cfd8dc;"></span> Surrounding</span>
-            </div>
-            <div class="viz-caption">Radial temperature distribution shown via colour gradient (inner = hot → outer = cool)</div>
-          </div>
-
-          <div class="viz-wrap">
-            <canvas id="graphCanvas" width="500" height="260"></canvas>
-            <div class="viz-caption">Temperature vs Radius — logarithmic profile</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── POSTTEST ─────────────── -->
-    <div class="section" id="posttest">
-      <div class="section-header">
-        <div class="section-icon">✅</div>
-        <div>
-          <h3>Posttest</h3>
-          <p>Assess your understanding after the simulation</p>
-        </div>
-      </div>
-
-      <!-- Q1 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 1 of 5</div>
-        <div class="quiz-q-text">The heat flux formula for a cylindrical pipe (per unit length) is:</div>
-        <div class="quiz-options" id="post-q1">
-          <label class="quiz-opt"><input type="radio" name="post1" value="a"/> q = k·A·ΔT/Δr</label>
-          <label class="quiz-opt"><input type="radio" name="post1" value="b"/> q = (2πk·ΔT) / ln(R₁/R₀)</label>
-          <label class="quiz-opt"><input type="radio" name="post1" value="c"/> q = k·ΔT / (R₁ − R₀)</label>
-          <label class="quiz-opt"><input type="radio" name="post1" value="d"/> q = 2πk·R₀·ΔT</label>
-        </div>
-        <div class="quiz-feedback" id="post-fb1"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('post1','b','post-fb1','post-q1')">Check Answer</button>
-      </div>
-
-      <!-- Q2 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 2 of 5</div>
-        <div class="quiz-q-text">If T₀ = 300°C, T₁ = 100°C, R₀ = 0.05 m, R₁ = 0.10 m, k = 50 W/m·K, what is q approximately?</div>
-        <div class="quiz-options" id="post-q2">
-          <label class="quiz-opt"><input type="radio" name="post2" value="a"/> ~45,000 W/m</label>
-          <label class="quiz-opt"><input type="radio" name="post2" value="b"/> ~90,700 W/m</label>
-          <label class="quiz-opt"><input type="radio" name="post2" value="c"/> ~18,000 W/m</label>
-          <label class="quiz-opt"><input type="radio" name="post2" value="d"/> ~181,000 W/m</label>
-        </div>
-        <div class="quiz-feedback" id="post-fb2"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('post2','b','post-fb2','post-q2')">Check Answer</button>
-      </div>
-
-      <!-- Q3 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 3 of 5</div>
-        <div class="quiz-q-text">The temperature at any intermediate radius R in a cylindrical pipe follows a _____ profile.</div>
-        <div class="quiz-options" id="post-q3">
-          <label class="quiz-opt"><input type="radio" name="post3" value="a"/> Linear</label>
-          <label class="quiz-opt"><input type="radio" name="post3" value="b"/> Parabolic</label>
-          <label class="quiz-opt"><input type="radio" name="post3" value="c"/> Logarithmic</label>
-          <label class="quiz-opt"><input type="radio" name="post3" value="d"/> Exponential</label>
-        </div>
-        <div class="quiz-feedback" id="post-fb3"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('post3','c','post-fb3','post-q3')">Check Answer</button>
-      </div>
-
-      <!-- Q4 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 4 of 5</div>
-        <div class="quiz-q-text">In steady-state heat conduction through a cylindrical pipe, heat flux q:</div>
-        <div class="quiz-options" id="post-q4">
-          <label class="quiz-opt"><input type="radio" name="post4" value="a"/> Increases with radius</label>
-          <label class="quiz-opt"><input type="radio" name="post4" value="b"/> Decreases with radius</label>
-          <label class="quiz-opt"><input type="radio" name="post4" value="c"/> Remains constant (per unit length)</label>
-          <label class="quiz-opt"><input type="radio" name="post4" value="d"/> Depends on time</label>
-        </div>
-        <div class="quiz-feedback" id="post-fb4"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('post4','c','post-fb4','post-q4')">Check Answer</button>
-      </div>
-
-      <!-- Q5 -->
-      <div class="quiz-q">
-        <div class="quiz-q-num">Question 5 of 5</div>
-        <div class="quiz-q-text">Adding thick insulation (increasing R₁ significantly) to a pipe — what happens to q?</div>
-        <div class="quiz-options" id="post-q5">
-          <label class="quiz-opt"><input type="radio" name="post5" value="a"/> q increases (more area for heat flow)</label>
-          <label class="quiz-opt"><input type="radio" name="post5" value="b"/> q decreases (ln(R₁/R₀) increases, q drops)</label>
-          <label class="quiz-opt"><input type="radio" name="post5" value="c"/> q stays the same</label>
-          <label class="quiz-opt"><input type="radio" name="post5" value="d"/> q becomes zero</label>
-        </div>
-        <div class="quiz-feedback" id="post-fb5"></div>
-        <button class="btn-quiz-submit" onclick="checkQuiz('post5','b','post-fb5','post-q5')">Check Answer</button>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── REFERENCES ─────────────── -->
-    <div class="section" id="references">
-      <div class="section-header">
-        <div class="section-icon">📚</div>
-        <div>
-          <h3>References</h3>
-          <p>Textbooks and resources for further reading</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="ref-item">
-          <div class="ref-num">1</div>
-          <div class="ref-text">
-            <h5>Cengel, Y.A. &amp; Ghajar, A.J. — Heat and Mass Transfer (5th Ed.)</h5>
-            <p>McGraw-Hill Education, 2015. Chapter 3: Steady Heat Conduction — Cylindrical and Spherical Systems.</p>
-          </div>
-        </div>
-        <div class="ref-item">
-          <div class="ref-num">2</div>
-          <div class="ref-text">
-            <h5>Incropera, F.P. et al. — Fundamentals of Heat and Mass Transfer (7th Ed.)</h5>
-            <p>John Wiley &amp; Sons, 2011. Chapter 3: One-Dimensional Steady-State Conduction.</p>
-          </div>
-        </div>
-        <div class="ref-item">
-          <div class="ref-num">3</div>
-          <div class="ref-text">
-            <h5>Grewal, B.S. — Higher Engineering Mathematics (44th Ed.)</h5>
-            <p>Khanna Publishers, 2018. Chapter on Partial Differential Equations and Heat Equation.</p>
-          </div>
-        </div>
-        <div class="ref-item">
-          <div class="ref-num">4</div>
-          <div class="ref-text">
-            <h5>Kreith, F. &amp; Bohn, M.S. — Principles of Heat Transfer (7th Ed.)</h5>
-            <p>Cengage Learning, 2011. Radial systems and thermal resistance networks.</p>
-          </div>
-        </div>
-        <div class="ref-item">
-          <div class="ref-num">5</div>
-          <div class="ref-text">
-            <h5>NPTEL — Heat Transfer (IIT Bombay)</h5>
-            <p>Online lecture series. Module 3: Conduction Heat Transfer — Cylindrical and Spherical Coordinates. nptel.ac.in</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── CONTRIBUTORS ─────────────── -->
-    <div class="section" id="contributors">
-      <div class="section-header">
-        <div class="section-icon">👥</div>
-        <div>
-          <h3>Contributors</h3>
-          <p>Faculty and students involved in developing this virtual lab</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="contrib-grid">
-          <div class="contrib-card">
-            <div class="contrib-avatar">👩‍🏫</div>
-            <h5>Dr. Priya Sharma</h5>
-            <p>Associate Professor<br/>Applied Sciences &amp; Humanities</p>
-          </div>
-          <div class="contrib-card">
-            <div class="contrib-avatar">👨‍🏫</div>
-            <h5>Prof. Rahul Desai</h5>
-            <p>Assistant Professor<br/>Engineering Mathematics</p>
-          </div>
-          <div class="contrib-card">
-            <div class="contrib-avatar">👨‍💻</div>
-            <h5>Joydeep Bose</h5>
-            <p>Student Developer<br/>B.E. Computer Engineering</p>
-          </div>
-          <div class="contrib-card">
-            <div class="contrib-avatar">👩‍💻</div>
-            <h5>Ananya Kulkarni</h5>
-            <p>Student Developer<br/>B.E. Mechanical Engineering</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-divider"></div>
-
-    <!-- ─────────────── FEEDBACK ─────────────── -->
-    <div class="section" id="feedback">
-      <div class="section-header">
-        <div class="section-icon">💬</div>
-        <div>
-          <h3>Feedback</h3>
-          <p>Share your experience and help us improve</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="submit-success" id="fb-success">
-          ✅ Thank you for your feedback! We appreciate your response and will use it to improve the virtual lab.
-        </div>
-
-        <div class="feedback-form" id="fb-form">
-          <div>
-            <label>Full Name</label>
-            <input type="text" id="fb-name" placeholder="Enter your name"/>
-          </div>
-          <div>
-            <label>Roll Number / Student ID</label>
-            <input type="text" id="fb-roll" placeholder="e.g. 2023BCE042"/>
-          </div>
-          <div>
-            <label>Overall Rating</label>
-            <div class="stars" id="stars">
-              <span data-v="1">★</span>
-              <span data-v="2">★</span>
-              <span data-v="3">★</span>
-              <span data-v="4">★</span>
-              <span data-v="5">★</span>
-            </div>
-          </div>
-          <div>
-            <label>How helpful was the simulation?</label>
-            <select id="fb-helpful">
-              <option value="">Select an option</option>
-              <option>Very helpful — I understood the concept fully</option>
-              <option>Helpful — mostly clear with minor doubts</option>
-              <option>Somewhat helpful — needed additional resources</option>
-              <option>Not helpful — I'm still confused</option>
-            </select>
-          </div>
-          <div>
-            <label>Comments / Suggestions</label>
-            <textarea id="fb-comments" placeholder="Share your thoughts, suggestions, or any issues you faced..."></textarea>
-          </div>
-          <button class="btn-submit" onclick="submitFeedback()">Submit Feedback →</button>
         </div>
       </div>
     </div>
@@ -2983,97 +1262,165 @@ function showStep(n) {
   if (n===4) drawVisualisations();
 }
 
-// ─── Step 1 — Compute q ──────────────────────────────
-function computeQ() {
+// ─── Helper: validate params ─────────────────────────
+function getParams() {
   const T0 = +document.getElementById('T0').value;
   const T1 = +document.getElementById('T1').value;
   const R0 = +document.getElementById('R0').value;
   const R1 = +document.getElementById('R1').value;
   const k  = +document.getElementById('k').value;
+  return { T0, T1, R0, R1, k };
+}
 
-  if (!T0&&T0!==0||!T1&&T1!==0||!R0||!R1||!k||R1<=R0||R0<=0||k<=0) {
+// ─── Step 1: User checks their answer first ──────────
+function checkAttempt1() {
+  const { T0, T1, R0, R1, k } = getParams();
+  if (!R0 || !R1 || !k || R1 <= R0 || R0 <= 0 || k <= 0) {
+    alert('Please enter valid parameters first. Ensure R₁ > R₀ > 0 and k > 0.');
+    return;
+  }
+  const correct = (2 * Math.PI * k * (T0 - T1)) / Math.log(R1 / R0);
+  const userVal = +document.getElementById('att1-input').value;
+  attAttempts[1]++;
+  const fb = document.getElementById('att1-fb');
+  const tolerance = Math.max(0.01 * Math.abs(correct), 0.001);
+  if (Math.abs(userVal - correct) <= tolerance) {
+    fb.className = 'feedback-msg correct';
+    fb.textContent = '✅ Correct! Excellent work. Click "Compute & Verify" to confirm.';
+    document.getElementById('tab1').classList.add('done');
+  } else if (attAttempts[1] === 1) {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Not correct. Hint: Check that you used ln(R₁/R₀) in the denominator and 2πk·ΔT in the numerator. Try again!';
+  } else if (attAttempts[1] === 2) {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Still not matching. Hint: ΔT = T₀ − T₁ = ' + (T0 - T1) + '°C, and ln(' + R1 + '/' + R0 + ') = ' + Math.log(R1/R0).toFixed(4) + '. Try once more!';
+  } else {
+    fb.className = 'feedback-msg hint';
+    fb.textContent = '💡 You\'ve used all attempts. Click "Show Correct Answer" below to see the solution.';
+    document.getElementById('reveal-btn1').style.display = 'inline-block';
+  }
+}
+
+function revealAnswer(step) {
+  if (step === 1) {
+    const { T0, T1, R0, R1, k } = getParams();
+    if (!R0 || !R1 || !k || R1 <= R0) { alert('Please enter valid parameters first.'); return; }
+    const correct = (2 * Math.PI * k * (T0 - T1)) / Math.log(R1 / R0);
+    document.getElementById('final-q-val').textContent = correct.toFixed(4) + ' W/m';
+    document.getElementById('final-ans1').style.display = 'block';
+    document.getElementById('reveal-btn1').style.display = 'none';
+  } else if (step === 2) {
+    if (q_actual === null) { alert('Complete Step 1 first.'); return; }
+    const MF = +document.getElementById('MF').value;
+    const correct = MF * q_actual;
+    document.getElementById('final-q1-val').textContent = correct.toFixed(4) + ' W';
+    document.getElementById('final-ans2').style.display = 'block';
+    document.getElementById('reveal-btn2').style.display = 'none';
+  } else if (step === 3) {
+    if (q_actual === null) { alert('Complete Step 1 first.'); return; }
+    const { T0, R0, k } = getParams();
+    const R = +document.getElementById('R').value;
+    const correct = T0 - (q_actual * Math.log(R / R0)) / (2 * Math.PI * k);
+    document.getElementById('final-T-val').textContent = correct.toFixed(4) + ' °C';
+    document.getElementById('final-ans3').style.display = 'block';
+    document.getElementById('reveal-btn3').style.display = 'none';
+  }
+}
+
+// ─── Step 2: User checks q1 first ────────────────────
+function checkAttempt2() {
+  if (q_actual === null) { alert('Please complete and verify Step 1 first.'); return; }
+  const MF = +document.getElementById('MF').value;
+  if (!MF || MF <= 0) { alert('Enter a valid multiplying factor.'); return; }
+  const correct = MF * q_actual;
+  const userVal = +document.getElementById('att2-input').value;
+  attAttempts[2]++;
+  const fb = document.getElementById('att2-fb');
+  const tolerance = Math.max(0.01 * Math.abs(correct), 0.001);
+  if (Math.abs(userVal - correct) <= tolerance) {
+    fb.className = 'feedback-msg correct';
+    fb.textContent = '✅ Correct! Great job. Click "Compute & Verify" to confirm.';
+    document.getElementById('tab2').classList.add('done');
+  } else if (attAttempts[2] === 1) {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Not correct. Hint: q₁ = MF × q. Make sure you are using the q value from Step 1. Try again!';
+  } else if (attAttempts[2] === 2) {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Still not right. Hint: q from Step 1 = ' + q_actual.toFixed(4) + ' W/m. Multiply this by MF = ' + MF + '. Try once more!';
+  } else {
+    fb.className = 'feedback-msg hint';
+    fb.textContent = '💡 You\'ve used all attempts. Click "Show Correct Answer" to see the solution.';
+    document.getElementById('reveal-btn2').style.display = 'inline-block';
+  }
+}
+
+// ─── Step 3: User checks T(R) first ──────────────────
+function checkAttempt3() {
+  if (q_actual === null) { alert('Please complete and verify Step 1 first.'); return; }
+  const { T0, R0, k } = getParams();
+  const R = +document.getElementById('R').value;
+  if (!R || R <= 0) { alert('Enter a valid radius R.'); return; }
+  const correct = T0 - (q_actual * Math.log(R / R0)) / (2 * Math.PI * k);
+  const userVal = +document.getElementById('att3-input').value;
+  attAttempts[3]++;
+  const fb = document.getElementById('att3-fb');
+  const tolerance = Math.max(0.01 * Math.abs(correct), 0.001);
+  if (Math.abs(userVal - correct) <= tolerance) {
+    fb.className = 'feedback-msg correct';
+    fb.textContent = '✅ Correct! Excellent. Click "Compute & Verify" to confirm.';
+    document.getElementById('tab3').classList.add('done');
+  } else if (attAttempts[3] === 1) {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Not correct. Hint: T(R) = T₀ − q·ln(R/R₀)/(2πk). Make sure you used ln(R/R₀), not ln(R₁/R). Try again!';
+  } else if (attAttempts[3] === 2) {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Still off. Hint: ln(' + R + '/' + R0 + ') = ' + Math.log(R/R0).toFixed(4) + ' and q = ' + q_actual.toFixed(4) + ' W/m. Try once more!';
+  } else {
+    fb.className = 'feedback-msg hint';
+    fb.textContent = '💡 You\'ve used all attempts. Click "Show Correct Answer" to see the solution.';
+    document.getElementById('reveal-btn3').style.display = 'inline-block';
+  }
+}
+
+// ─── Compute & Verify functions ───────────────────────
+function computeQ() {
+  const { T0, T1, R0, R1, k } = getParams();
+  if (!R0 || !R1 || !k || R1 <= R0 || R0 <= 0 || k <= 0) {
     alert('Please enter valid values. Ensure R₁ > R₀ > 0 and k > 0.');
     return;
   }
-
   q_actual = (2 * Math.PI * k * (T0 - T1)) / Math.log(R1 / R0);
-
   document.getElementById('res-q').textContent = q_actual.toFixed(4) + ' W/m';
   document.getElementById('res1').classList.add('show');
-  document.getElementById('att1').style.display = 'block';
+  document.getElementById('next-btn1').style.display = 'inline-block';
   attAttempts[1] = 0;
-  clearFeedback('att1-fb');
 }
 
-// ─── Step 2 — Compute q1 ─────────────────────────────
 function computeQ1() {
-  if (q_actual === null) { alert('Please complete Step 1 first.'); return; }
+  if (q_actual === null) { alert('Please complete and verify Step 1 first.'); return; }
   const MF = +document.getElementById('MF').value;
   if (!MF || MF <= 0) { alert('Enter a valid multiplying factor.'); return; }
   q1_actual = MF * q_actual;
-
   document.getElementById('res-q1').textContent = q1_actual.toFixed(4) + ' W';
   document.getElementById('res2').classList.add('show');
-  document.getElementById('att2').style.display = 'block';
+  document.getElementById('next-btn2').style.display = 'inline-block';
   attAttempts[2] = 0;
-  clearFeedback('att2-fb');
 }
 
-// ─── Step 3 — Compute T(R) ───────────────────────────
 function computeT() {
-  if (q_actual === null) { alert('Please complete Step 1 first.'); return; }
-  const T0 = +document.getElementById('T0').value;
-  const R0 = +document.getElementById('R0').value;
-  const k  = +document.getElementById('k').value;
-  const R  = +document.getElementById('R').value;
-
+  if (q_actual === null) { alert('Please complete and verify Step 1 first.'); return; }
+  const { T0, R0, k } = getParams();
+  const R = +document.getElementById('R').value;
   if (!R || R <= 0) { alert('Enter a valid radius R.'); return; }
-
   T_actual = T0 - (q_actual * Math.log(R / R0)) / (2 * Math.PI * k);
-
   document.getElementById('res-T').textContent = T_actual.toFixed(4) + ' °C';
   document.getElementById('res3').classList.add('show');
-  document.getElementById('att3').style.display = 'block';
+  document.getElementById('next-btn3').style.display = 'inline-block';
   attAttempts[3] = 0;
-  clearFeedback('att3-fb');
-
-  // Show summary
   document.getElementById('sum-q').textContent  = q_actual.toFixed(4)  + ' W/m';
   document.getElementById('sum-q1').textContent = q1_actual !== null ? q1_actual.toFixed(4) + ' W' : '—';
   document.getElementById('sum-T').textContent  = T_actual.toFixed(4)  + ' °C';
   document.getElementById('summary-card').style.display = 'block';
-}
-
-// ─── Guided attempt checking ──────────────────────────
-function checkAttempt(step) {
-  const inputId = 'att'+step+'-input';
-  const fbId    = 'att'+step+'-fb';
-  const userVal = +document.getElementById(inputId).value;
-  const correct = step===1 ? q_actual : step===2 ? q1_actual : T_actual;
-  const unit    = step===1 ? 'W/m' : step===2 ? 'W' : '°C';
-  attAttempts[step]++;
-
-  const fb = document.getElementById(fbId);
-  fb.className = 'feedback-msg';
-
-  const tolerance = 0.01 * Math.abs(correct);
-  if (Math.abs(userVal - correct) <= Math.max(tolerance, 0.001)) {
-    fb.className = 'feedback-msg correct';
-    fb.textContent = '✅ Correct! Well done.';
-    document.getElementById('tab'+step).classList.add('done');
-  } else if (attAttempts[step] >= 3) {
-    fb.className = 'feedback-msg hint';
-    fb.textContent = `💡 Hint: The correct answer is ${correct.toFixed(4)} ${unit}. Review the formula in Theory.`;
-  } else {
-    fb.className = 'feedback-msg wrong';
-    fb.textContent = `❌ Not correct. Try again. (Attempt ${attAttempts[step]}/3)`;
-  }
-}
-
-function clearFeedback(id) {
-  const el = document.getElementById(id);
-  el.className = 'feedback-msg';
-  el.textContent = '';
 }
 
 // ─── Quiz ─────────────────────────────────────────────
@@ -3081,16 +1428,13 @@ function checkQuiz(name, correct, fbId, optId) {
   const sel = document.querySelector(`input[name="${name}"]:checked`);
   const fb  = document.getElementById(fbId);
   const opts = document.querySelectorAll(`#${optId} .quiz-opt`);
-
   if (!sel) { alert('Please select an answer.'); return; }
-
   fb.classList.add('show');
   opts.forEach(opt => {
     const val = opt.querySelector('input').value;
     if (val === correct) opt.classList.add('correct-ans');
     if (val === sel.value && val !== correct) opt.classList.add('wrong-ans');
   });
-
   if (sel.value === correct) {
     fb.className = 'quiz-feedback show right';
     fb.textContent = '✅ Correct!';
@@ -3098,39 +1442,53 @@ function checkQuiz(name, correct, fbId, optId) {
     fb.className = 'quiz-feedback show bad';
     fb.textContent = '❌ Incorrect. The highlighted option is correct.';
   }
-
   opts.forEach(opt => opt.querySelector('input').disabled = true);
 }
 
-// ─── Feedback form ────────────────────────────────────
+// ─── Feedback form — sends via mailto ────────────────
 function submitFeedback() {
-  const name = document.getElementById('fb-name').value.trim();
-  const roll = document.getElementById('fb-roll').value.trim();
+  const name     = document.getElementById('fb-name').value.trim();
+  const roll     = document.getElementById('fb-roll').value.trim();
+  const email    = document.getElementById('fb-email').value.trim();
+  const helpful  = document.getElementById('fb-helpful').value;
+  const comments = document.getElementById('fb-comments').value.trim();
+
   if (!name) { alert('Please enter your name.'); return; }
 
-  document.getElementById('fb-form').style.display = 'none';
-  document.getElementById('fb-success').classList.add('show');
+  const rating   = starRating > 0 ? starRating + '/5 stars' : 'Not rated';
+  const subject  = encodeURIComponent('Virtual Lab Feedback — Heat Flow Through Cylindrical Pipe');
+  const body     = encodeURIComponent(
+    'PCCOE Virtual Lab Feedback\n' +
+    '==========================\n\n' +
+    'Name       : ' + name + '\n' +
+    'Roll No.   : ' + (roll || 'N/A') + '\n' +
+    'Email      : ' + (email || 'N/A') + '\n' +
+    'Rating     : ' + rating + '\n' +
+    'Helpfulness: ' + (helpful || 'Not selected') + '\n\n' +
+    'Comments / Suggestions:\n' + (comments || 'No comments provided.') + '\n\n' +
+    '-- Sent from PCCOE Virtual Lab Portal --'
+  );
+
+  const mailtoLink = 'mailto:aditya.waghmare25@pccoepune.org?subject=' + subject + '&body=' + body;
+  window.location.href = mailtoLink;
+
+  // Show success message after short delay
+  setTimeout(() => {
+    document.getElementById('fb-form').style.display = 'none';
+    document.getElementById('fb-success').classList.add('show');
+  }, 500);
 }
 
 // ─── Visualisations ──────────────────────────────────
 function drawVisualisations() {
-  if (q_actual === null) {
-    drawDefaultPipe();
-    return;
-  }
-
-  const T0 = +document.getElementById('T0').value;
-  const T1 = +document.getElementById('T1').value;
-  const R0 = +document.getElementById('R0').value;
-  const R1 = +document.getElementById('R1').value;
-
+  if (q_actual === null) { drawDefaultPipe(); return; }
+  const { T0, T1, R0, R1 } = getParams();
   drawPipe(T0, T1, R0, R1);
   drawGraph(T0, T1, R0, R1);
 }
 
 function tempToColor(t, tMin, tMax) {
   const f = Math.max(0, Math.min(1, (t - tMin) / (tMax - tMin)));
-  // Blue (cold) → Orange → Red (hot)
   const r = Math.round(21 + f * (211 - 21));
   const g = Math.round(101 + f * (47 - 101));
   const b = Math.round(192 + f * (47 - 192));
@@ -3144,53 +1502,40 @@ function drawPipe(T0, T1, R0, R1) {
   const scale = Math.min(cx, cy) * 0.85;
   const px0 = (R0 / R1) * scale;
   const px1 = scale;
-
+  const k = +document.getElementById('k').value;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Background
   ctx.fillStyle = '#f4f6fb';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Draw gradient rings
   const steps = 80;
   for (let i = 0; i <= steps; i++) {
     const frac = i / steps;
     const r_m = R0 + frac * (R1 - R0);
-    const T_r = T0 - (q_actual * Math.log(r_m / R0)) / (2 * Math.PI * +document.getElementById('k').value);
+    const T_r = T0 - (q_actual * Math.log(r_m / R0)) / (2 * Math.PI * k);
     const px  = px0 + frac * (px1 - px0);
     const px_prev = i === 0 ? 0 : px0 + ((i-1)/steps) * (px1 - px0);
-
     ctx.beginPath();
     ctx.arc(cx, cy, px, 0, 2*Math.PI);
     ctx.arc(cx, cy, px_prev, 0, 2*Math.PI, true);
     ctx.fillStyle = tempToColor(T_r, T1, T0);
     ctx.fill();
   }
-
-  // Inner hollow
   ctx.beginPath();
   ctx.arc(cx, cy, px0 * 0.5, 0, 2 * Math.PI);
   ctx.fillStyle = '#dde3ee';
   ctx.fill();
-
-  // Labels
   ctx.font = '600 13px Source Sans 3, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = '#1c2b3a';
   ctx.fillText(`T₀ = ${T0}°C`, cx, cy + 6);
-
   ctx.font = '12px Source Sans 3, sans-serif';
   ctx.fillStyle = '#1565c0';
   ctx.fillText(`T₁ = ${T1}°C`, cx + px1 + 36, cy);
-
-  // Radius annotations
   ctx.setLineDash([4,3]);
   ctx.strokeStyle = '#90a4ae';
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + px0, cy); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - px1); ctx.stroke();
   ctx.setLineDash([]);
-
   ctx.font = '11px Source Sans 3, sans-serif';
   ctx.fillStyle = '#455a64';
   ctx.textAlign = 'left';
@@ -3217,26 +1562,20 @@ function drawGraph(T0, T1, R0, R1) {
   const W = canvas.width, H = canvas.height;
   const pad = {t:20, r:30, b:44, l:60};
   const gW = W - pad.l - pad.r, gH = H - pad.t - pad.b;
-
+  const k = +document.getElementById('k').value;
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = '#fafbff';
   ctx.fillRect(0, 0, W, H);
-
-  // Grid
   ctx.strokeStyle = '#e0e7ef';
   ctx.lineWidth = 1;
   for (let i = 0; i <= 5; i++) {
     const y = pad.t + (i/5) * gH;
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+gW, y); ctx.stroke();
   }
-
-  // Plot T(r) curve
-  const k = +document.getElementById('k').value;
   const steps = 100;
   ctx.beginPath();
   ctx.strokeStyle = '#d32f2f';
   ctx.lineWidth = 2.5;
-
   for (let i = 0; i <= steps; i++) {
     const frac = i / steps;
     const r = R0 + frac * (R1 - R0);
@@ -3246,8 +1585,6 @@ function drawGraph(T0, T1, R0, R1) {
     i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }
   ctx.stroke();
-
-  // Plot marked radius R if available
   const R = +document.getElementById('R').value;
   if (R >= R0 && R <= R1 && T_actual !== null) {
     const xR = pad.l + ((R - R0)/(R1 - R0)) * gW;
@@ -3259,39 +1596,29 @@ function drawGraph(T0, T1, R0, R1) {
     ctx.strokeStyle = '#fff';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-
     ctx.font = '11px JetBrains Mono, monospace';
     ctx.fillStyle = '#b8860b';
     ctx.textAlign = 'center';
     ctx.fillText(`T(${R}m)=${T_actual.toFixed(1)}°C`, xR, yR - 10);
   }
-
-  // Axes
   ctx.strokeStyle = '#455a64';
   ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t+gH); ctx.lineTo(pad.l+gW, pad.t+gH); ctx.stroke();
-
-  // Axis labels
   ctx.font = '12px Source Sans 3, sans-serif';
   ctx.fillStyle = '#455a64';
   ctx.textAlign = 'center';
   ctx.fillText('Radius (m)', pad.l + gW/2, H - 5);
-
   ctx.save();
   ctx.translate(14, pad.t + gH/2);
   ctx.rotate(-Math.PI/2);
   ctx.textAlign = 'center';
   ctx.fillText('Temperature (°C)', 0, 0);
   ctx.restore();
-
-  // Tick labels R0, R1
   ctx.fillStyle = '#607d8b';
   ctx.font = '10px JetBrains Mono, monospace';
   ctx.textAlign = 'center';
   ctx.fillText(R0.toFixed(3), pad.l, pad.t+gH+14);
   ctx.fillText(R1.toFixed(3), pad.l+gW, pad.t+gH+14);
-
-  // T0, T1 markers
   ctx.textAlign = 'right';
   ctx.fillText(T0.toFixed(0)+'°', pad.l-4, pad.t+6);
   ctx.fillText(T1.toFixed(0)+'°', pad.l-4, pad.t+gH+4);
@@ -3310,7 +1637,7 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// Init visualisation on load if no data
+// Init
 drawDefaultPipe();
 const gc = document.getElementById('graphCanvas');
 const gctx = gc.getContext('2d');
